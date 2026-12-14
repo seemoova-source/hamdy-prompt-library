@@ -2378,6 +2378,7 @@ function mineDownload(id){
       return;
     }
   });
+  try{ render(); }catch(e){}   /* أول تحميل على لينك قالب مباشر لازم ياخد الزرار */
   var _minePaint=minePaint;
   minePaint=function(items){
     MINE_CACHE={}; items.forEach(function(it){ MINE_CACHE[it.id]=it; });
@@ -2387,4 +2388,4 @@ function mineDownload(id){
 
 </script>
 </body>
-  </html>
+      </html>

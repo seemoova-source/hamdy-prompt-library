@@ -2274,6 +2274,11 @@ function composeImage(blob,opts){
           var bg=g.createLinearGradient(0,H,0,H*0.84);
           bg.addColorStop(0,'rgba(6,6,8,.74)'); bg.addColorStop(1,'rgba(6,6,8,0)');
           g.fillStyle=bg; g.fillRect(0,H*0.84,W,H*0.16);
+          /* شريط غامق في آخر الصورة يغطي أي أثر لكلام الخدمة */
+          var bandH=Math.max(10,Math.round(H*0.03));
+          var bb=g.createLinearGradient(0,H-bandH*2.2,0,H);
+          bb.addColorStop(0,'rgba(6,6,8,0)'); bb.addColorStop(.5,'rgba(6,6,8,.95)'); bb.addColorStop(1,'rgba(6,6,8,1)');
+          g.fillStyle=bb; g.fillRect(0,H-bandH*2.2,W,bandH*2.2);
           drawCover(g,W,H,opts,ok);
           c.toBlob(function(b){ URL.revokeObjectURL(u); res(b||blob); },'image/jpeg',0.93);
         }catch(e){ URL.revokeObjectURL(u); res(blob); }

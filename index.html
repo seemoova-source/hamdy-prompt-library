@@ -990,6 +990,7 @@ document.addEventListener('click',function(e){
       ok=document.execCommand('copy'); ta.remove();
     }catch(e1){ ok=false; }
     if(ok){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); return; }
+    setTimeout(function(){ if(!ui.msg){ ui.msg='لو النسخ ما نفعش من الزرار، النص قدامك — حدده واضغط Ctrl+C.'; render(); } }, 1200);
     try{
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(function(){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); },function(){ ui.msg='مقدرتش أنسخ تلقائيًا — النص قدامك، حدده وانسخه بإيدك.'; render(); });

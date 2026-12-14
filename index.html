@@ -982,22 +982,28 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-clear')){ var d=defaultsFor(tpl); tpl.fields.forEach(function(f){ if(f.type==='text'||f.type==='area') d[f.id]=''; }); state.vals[tpl.id]=d; save(); ui.msg=''; render(); return; }
   if(t.hasAttribute('data-copy')){
     var text=compose(tpl,v,ui.lang);
-    var ok=false;
+    var sel=function(){
+      var pre=document.querySelector('.mfc-out');
+      if(!pre) return false;
+      try{
+        var r=document.createRange(); r.selectNodeContents(pre);
+        var g=window.getSelection(); g.removeAllRanges(); g.addRange(r);
+        return true;
+      }catch(e){ return false; }
+    };
+    var copied=false;
     try{
       var ta=document.createElement('textarea'); ta.value=text;
       ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      ok=document.execCommand('copy'); ta.remove();
-    }catch(e1){ ok=false; }
-    if(ok){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); return; }
-    setTimeout(function(){ if(!ui.msg){ ui.msg='لو النسخ ما نفعش من الزرار، النص قدامك — حدده واضغط Ctrl+C.'; render(); } }, 1200);
-    try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); },function(){ ui.msg='مقدرتش أنسخ تلقائيًا — النص قدامك، حدده وانسخه بإيدك.'; render(); });
-        return;
-      }
-    }catch(e2){}
-    ui.msg='مقدرتش أنسخ تلقائيًا — النص قدامك، حدده وانسخه بإيدك.'; render();
+      copied=document.execCommand('copy'); ta.remove();
+    }catch(e1){ copied=false; }
+    if(copied){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); return; }
+    var picked=sel();
+    ui.msg = picked ? 'النص محدد بالكامل — اضغط Ctrl+C (أو ⌘+C) وهو هيتنسخ.' : 'حدد النص من الخانة اللي تحت واضغط Ctrl+C.';
+    var pre=document.querySelector('.mfc-out');
+    var t2=document.querySelector('.mfc-tpl-head .mfc-msg') || document.querySelector('.mfc-msg');
+    if(t2){ t2.textContent=ui.msg; } else { render(); }
     return;
   }
   if(t.hasAttribute('data-dl')){

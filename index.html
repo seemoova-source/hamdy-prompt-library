@@ -810,6 +810,332 @@ var DATA = {
 
 };
 </script>
+<script>
+/* أنواع الروايات — بيانات، والقوالب بتتولّد منها تلقائي لكل شكل */
+var GENRES = [
+  { id:"romance", group:"حياة", name:"رومانسي", prep:"رواية رومانسية", prepE:"romance novel",
+    desc:"حكاية حب في قلبها اختيار صعب",
+    mood:"دفء وشوق وقلق خفيف، قلبين قريبين وحاجة بينهم",
+    palette:"وردي باهت، ذهبي، كريمي", light:"نور غروب ناعم ومنعكس على الوش",
+    style:"أنمي رومانسي ناعم، تدرجات دافئة، خطوط رقيقة",
+    font:"رقيق مايل", props:"إيدين قريبين، بتلات طايرة، ضوء شباك، خطاب مطوي",
+    e:{ name:"romance", mood:"warmth, longing and a light ache", palette:"soft pink, gold, cream", light:"gentle sunset glow on the face", style:"soft romance anime, warm gradients, delicate linework", font:"thin and slanted", props:"two hands close together, drifting petals, window light, a folded letter" } },
+
+  { id:"historical", group:"أدب", name:"تاريخي", prep:"رواية تاريخية", prepE:"historical novel",
+    desc:"زمن قديم بريحه وحجارته وسيوفه",
+    mood:"هيبة ووقار وثقل زمن فات",
+    palette:"عنبري، بني عتيق، ذهبي مطفي", light:"شمس عصرية مايلة وظلال طويلة",
+    style:"أنمي تاريخي فخم، تفاصيل أقمشة وحجر، تدرج ترابي",
+    font:"نسخي عتيق", props:"سيف قديم، مشربية، خرائط ورقية، فانوس",
+    e:{ name:"historical", mood:"gravity and the weight of an old era", palette:"amber, aged brown, muted gold", light:"late afternoon sun and long shadows", style:"sumptuous historical anime, fabric and stone detail, earthy grading", font:"old calligraphic", props:"an old sword, a mashrabiya window, paper maps, a lantern" } },
+
+  { id:"crime", group:"تشويق", name:"بوليسي / جريمة", prep:"رواية بوليسية", prepE:"crime novel",
+    desc:"جريمة، تحقيق، وخيط بيفضل يفلت",
+    mood:"توتر بارد وعقل شغال ومدينة مش نايمة",
+    palette:"أزرق ليلي، رمادي معدني، أحمر تحذيري", light:"نيون بارد وأضواء سيارات على أسفلت مبلول",
+    style:"أنمي نوار سينمائي، تباين عالي، انعكاسات",
+    font:"عريض حاد", props:"دليل مكتوم، شريط تحقيق، مطر على الأسفلت، ظل مراقب",
+    e:{ name:"crime", mood:"cold tension, a working mind, a city that never sleeps", palette:"night blue, steel grey, warning red", light:"cold neon and car lights on wet asphalt", style:"cinematic noir anime, high contrast, reflections", font:"bold and sharp", props:"sealed evidence, police tape, rain on asphalt, a watcher's shadow" } },
+
+  { id:"thriller", group:"تشويق", name:"إثارة وتشويق", prep:"رواية إثارة", prepE:"thriller",
+    desc:"عدّاد بيلف ومفيش وقت",
+    mood:"خفقان وسرعة وقرار في ثانية",
+    palette:"أسود، برتقالي محروق، أبيض بارد", light:"ضوء مسلّط من فوق وظلمة حواليه",
+    style:"أنمي حركة سينمائي، عدسة عريضة، حركة ضبابية خفيفة",
+    font:"مائل عريض", props:"عدّاد وقت، هاتف بيرن، باب بيتقفل، ظل جري",
+    e:{ name:"thriller", mood:"racing pulse, speed, a split-second choice", palette:"black, burnt orange, cold white", light:"hard overhead light with darkness around", style:"cinematic action anime, wide lens, slight motion blur", font:"bold italic", props:"a ticking timer, a ringing phone, a closing door, a running shadow" } },
+
+  { id:"mystery", group:"تشويق", name:"غموض ولغز", prep:"رواية غموض", prepE:"mystery novel",
+    desc:"سؤال مفتوح وكل إجابة تفتح باب",
+    mood:"هدوء مش مطمّن وفضول بيلحّ",
+    palette:"أخضر باهت، رمادي دخاني، ذهبي خفيف", light:"ضوء قنديل ضيق وسط ضباب",
+    style:"أنمي غامض، عمق ميداني، ضباب طبقي",
+    font:"رفيع بمسافات", props:"غرفة مقفولة، مفتاح، رسالة ناقصة، ساعة واقفة",
+    e:{ name:"mystery", mood:"calm that is not safe, a nagging curiosity", palette:"pale green, smoky grey, faint gold", light:"a narrow lamp in fog", style:"mysterious anime, shallow depth, layered fog", font:"thin with wide spacing", props:"a locked room, a key, an unfinished letter, a stopped clock" } },
+
+  { id:"scifi", group:"خيال", name:"خيال علمي", prep:"رواية خيال علمي", prepE:"science fiction novel",
+    desc:"مستقبل بتكنولوجيا بتغيّر الإنسان",
+    mood:"دهشة باردة وسؤال عن الإنسان",
+    palette:"سماوي معدني، أزرق كهربي، فضي", light:"إضاءة صناعية بيضاء وشرائط ضوء",
+    style:"أنمي خيال علمي نظيف، أسطح لامعة، تفاصيل تقنية",
+    font:"هندسي حديث", props:"كوكب بعيد، واجهة هولوجرام، كبسولة، سلك ضوء",
+    e:{ name:"science fiction", mood:"cold wonder and a question about being human", palette:"metallic cyan, electric blue, silver", light:"white industrial light and glowing strips", style:"clean sci-fi anime, glossy surfaces, technical detail", font:"modern geometric", props:"a distant planet, a holographic interface, a capsule, a thread of light" } },
+
+  { id:"fantasy", group:"خيال", name:"فانتازيا", prep:"رواية فانتازيا", prepE:"fantasy novel",
+    desc:"عالم تاني بقوانينه وسحره",
+    mood:"رهبة ساحرة وانبهار بلا حدود",
+    palette:"أخضر زمردي، بنفسجي، ذهبي", light:"نور سحري متوهج من مصدر غير مرئي",
+    style:"أنمي فانتازيا ملحمي، تفاصيل نباتية وحجرية",
+    font:"مزخرف فخم", props:"بوابة حجرية، تعويذة مضيئة، مخلوق أسطوري، غابة مسحورة",
+    e:{ name:"fantasy", mood:"enchanted awe and boundlessness", palette:"emerald, violet, gold", light:"glowing magic light from an unseen source", style:"epic fantasy anime, botanical and stone detail", font:"ornate and regal", props:"a stone gateway, a glowing sigil, a mythic creature, an enchanted forest" } },
+
+  { id:"horror", group:"خيال", name:"رعب", prep:"رواية رعب", prepE:"horror novel",
+    desc:"رهبة وظل بيبلع النور",
+    mood:"رهبة وقلق، حاجة مستخبية في الضلمة",
+    palette:"أسود، أحمر دم غامق، رمادي بارد", light:"نور قمر بارد وظل حاد طويل",
+    style:"أنمي رعب سينمائي، تباين عالي، ضباب خفيف على الأطراف",
+    font:"حاد متشقق", props:"باب موارب، ظل مش من صاحبه، عين في الضلمة",
+    e:{ name:"horror", mood:"dread and unease, something hiding in the dark", palette:"black, deep blood red, cold grey", light:"cold moonlight and long hard shadows", style:"cinematic horror anime, high contrast, light fog at the edges", font:"cracked and sharp", props:"a half-open door, a shadow that does not belong, an eye in the dark" } },
+
+  { id:"paranormal", group:"خيال", name:"ما وراء الطبيعة", prep:"رواية ما وراء الطبيعة", prepE:"supernatural novel",
+    desc:"حاجة مش من عالمنا بتتدخّل",
+    mood:"غموض ثقيل وهوا بارد مش من هنا",
+    palette:"أزرق مخضر، رمادي، أبيض شفاف", light:"نور شفاف غامض وضباب منخفض",
+    style:"أنمي فوق طبيعي، شفافية وأطياف، تدرج بارد",
+    font:"رفيع غامض", props:"طيف في المراية، شمعة، خط على الأرض، ريح مفيش مصدرها",
+    e:{ name:"supernatural", mood:"heavy unease and air that is not from here", palette:"blue-green, grey, translucent white", light:"translucent eerie glow and low fog", style:"supernatural anime, translucency and apparitions, cold grading", font:"thin and eerie", props:"a spectre in the mirror, a candle, a line on the floor, wind with no source" } },
+
+  { id:"social", group:"أدب", name:"اجتماعي", prep:"رواية اجتماعية", prepE:"social novel",
+    desc:"ناس وحياتهم وضغط المجتمع عليهم",
+    mood:"دفء إنساني وثقل يومي",
+    palette:"ترابي دافئ، أخضر مطفأ، بيج", light:"نور نهار طبيعي من شباك",
+    style:"أنمي واقعي هادي، تفاصيل حياة يومية",
+    font:"بسيط واضح", props:"بيت شعبي، مائدة، أيدٍ تعمل، شباك مفتوح",
+    e:{ name:"social", mood:"human warmth and everyday weight", palette:"warm earth, muted green, beige", light:"natural daylight through a window", style:"quiet realistic anime, everyday detail", font:"simple and clear", props:"a neighbourhood house, a shared table, working hands, an open window" } },
+
+  { id:"psychological", group:"تشويق", name:"نفسي", prep:"رواية نفسية", prepE:"psychological novel",
+    desc:"صراع جوه الراس مش برّاها",
+    mood:"قلق داخلي وتشويش بين الحقيقي والوهم",
+    palette:"رمادي أزرق، أبيض باهت، أحمر خافت", light:"نور متفاوت ومصادر مش واضحة",
+    style:"أنمي نفسي، تشويه خفيف، انعكاسات وتكرار",
+    font:"متباعد مضطرب", props:"مراية مشغولة، بابين لنفس الغرفة، ظل مكرر، ساعة بتلف بسرعة",
+    e:{ name:"psychological", mood:"inner anxiety and blur between real and imagined", palette:"blue grey, pale white, faint red", light:"uneven light from unclear sources", style:"psychological anime, slight distortion, reflections and repetition", font:"uneven and spaced", props:"a cracked mirror, two doors to one room, a repeated shadow, a spinning clock" } },
+
+  { id:"political", group:"حياة", name:"سياسي", prep:"رواية سياسية", prepE:"political novel",
+    desc:"سلطة ومصلحة ولعبة كراسي",
+    mood:"برود محسوب وتوتر تحت الطاولة",
+    palette:"كحلي، ذهبي داكن، رمادي رخام", light:"إضاءة قاعات رسمية وستائر ثقيلة",
+    style:"أنمي رسمي فخم، تفاصيل خشب ورخام",
+    font:"رسمي فخم", props:"قاعة اجتماعات، أوراق مختومة، ميكروفون، خريطة",
+    e:{ name:"political", mood:"calculated coldness and tension under the table", palette:"navy, dark gold, marble grey", light:"formal hall lighting and heavy curtains", style:"stately anime, wood and marble detail", font:"formal and weighty", props:"a meeting hall, sealed papers, a microphone, a map" } },
+
+  { id:"philosophical", group:"حياة", name:"فلسفي / تأملي", prep:"رواية تأملية", prepE:"philosophical novel",
+    desc:"سؤال كبير بيتحكّى في حياة صغيرة",
+    mood:"سكون وتأمل ووحدة شفيفة",
+    palette:"رمادي فاتح، أزرق سماوي، أبيض", light:"نور منتشر واسع من غير ظل حاد",
+    style:"أنمي تأملي بسيط، مساحات فاضية، خطوط نظيفة",
+    font:"رفيع أنيق", props:"شخص وحده في مساحة واسعة، ظل طويل، كتاب مفتوح، أفق",
+    e:{ name:"philosophical", mood:"stillness, reflection, a transparent solitude", palette:"light grey, sky blue, white", light:"wide diffuse light with no hard shadow", style:"minimal contemplative anime, empty space, clean lines", font:"thin and elegant", props:"a lone figure in a wide space, a long shadow, an open book, a horizon" } },
+
+  { id:"realistic", group:"أدب", name:"واقعي", prep:"رواية واقعية", prepE:"realist novel",
+    desc:"حياة زي ما هي، بتفاصيلها",
+    mood:"صدق هادي وتفاصيل محسوسة",
+    palette:"طبيعي، أخضر مطفأ، بني", light:"نور طبيعي عادي",
+    style:"أنمي واقعي، تفاصيل ملموسة، ألوان محايدة",
+    font:"واضح محايد", props:"شارع، كوباية شاي، شقة صغيرة، دراجة",
+    e:{ name:"realist", mood:"quiet honesty and tangible detail", palette:"natural, muted green, brown", light:"ordinary natural light", style:"realist anime, tactile detail, neutral colour", font:"plain and neutral", props:"a street, a glass of tea, a small flat, a bicycle" } },
+
+  { id:"classic", group:"أدب", name:"كلاسيكي", prep:"رواية كلاسيكية", prepE:"classic novel",
+    desc:"أدب قديم بلسانه ووقاره",
+    mood:"وقار هادي وحنين لزمن الأدب",
+    palette:"بني جلدي، ذهبي عتيق، أسود", light:"نور شمعة دافي وظل ناعم",
+    style:"أنمي كلاسيكي، ملمس ورق وقديم، تدرج دافي",
+    font:"نسخي كلاسيكي", props:"مكتبة قديمة، كرسي جلد، قلم ريشة، صفحات مصفرّة",
+    e:{ name:"classic", mood:"quiet dignity and literary nostalgia", palette:"leather brown, antique gold, black", light:"warm candlelight and soft shadow", style:"classic anime, paper texture, warm grading", font:"classic calligraphic", props:"an old library, a leather chair, a quill, yellowed pages" } },
+
+  { id:"memoir", group:"أدب", name:"سيرة ذاتية", prep:"سيرة ذاتية", prepE:"memoir",
+    desc:"حياة إنسان مكتوبة بصوته",
+    mood:"صدق شخصي ودفء ذكريات",
+    palette:"سيبيا، بيج، بني فاتح", light:"نور ناعم زي صورة قديمة",
+    style:"أنمي بورتريه دافي، ملمس صور فوتوغرافية قديمة",
+    font:"يدوي دافي", props:"صور قديمة، دفتر مذكرات، إيد بتكتب، شباك",
+    e:{ name:"memoir", mood:"personal honesty and warm memory", palette:"sepia, beige, light brown", light:"soft light like an old photograph", style:"warm portrait anime, vintage photo texture", font:"handwritten and warm", props:"old photographs, a diary, a writing hand, a window" } },
+
+  { id:"comedy", group:"حياة", name:"كوميدي / ساخر", prep:"رواية كوميدية", prepE:"comic novel",
+    desc:"ضحك وسخرية على وشوش الواقع",
+    mood:"خفة ومرح وسخرية ذكية",
+    palette:"أصفر، تركواز، أحمر فاتح", light:"نور ساطع مرح وظلال خفيفة",
+    style:"أنمي كوميدي، تعبيرات مبالغ فيها، خطوط كرتونية",
+    font:"مرح دائري", props:"تعبيرات مبالغ فيها، فوضى لطيفة، أكواب مقلوبة، فقاعات",
+    e:{ name:"comic", mood:"lightness, fun and smart satire", palette:"yellow, turquoise, light red", light:"bright playful light and soft shadows", style:"comic anime, exaggerated expressions, cartoon linework", font:"round and playful", props:"exaggerated expressions, gentle chaos, tipped cups, speech puffs" } },
+
+  { id:"drama", group:"أدب", name:"دراما", prep:"رواية درامية", prepE:"drama novel",
+    desc:"مشاعر عالية وقرارات بتوجع",
+    mood:"انفعال محبوس ودموع قريبة",
+    palette:"أحمر داكن، رمادي، ذهبي خافت", light:"نور جانبي حاد على الوش",
+    style:"أنمي درامي، كلوز أب عاطفي، تباين ناعم",
+    font:"ثقيل بخطوط ناعمة", props:"إيدين متشابكين، دمعة، باب مقفول، ضوء شباك",
+    e:{ name:"drama", mood:"held-back emotion and tears close to the surface", palette:"dark red, grey, faint gold", light:"hard side light on the face", style:"dramatic anime, emotional close-up, soft contrast", font:"heavy with soft strokes", props:"clasped hands, a tear, a closed door, window light" } },
+
+  { id:"epic", group:"أدب", name:"ملحمي", prep:"رواية ملحمية", prepE:"epic novel",
+    desc:"حكاية كبيرة بأجيال وأرض واسعة",
+    mood:"عظمة واتساع وإحساس بالتاريخ",
+    palette:"ذهبي، قرمزي، رمادي عاصف", light:"شمس منخفضة واسعة وظلال طويلة",
+    style:"أنمي ملحمي واسع، كادر بانورامي، تفاصيل كثيفة",
+    font:"عظيم مزخرف", props:"سهول واسعة، جيش بعيد، راية، عاصفة",
+    e:{ name:"epic", mood:"grandeur, scale and a sense of history", palette:"gold, crimson, storm grey", light:"wide low sun and long shadows", style:"epic panoramic anime, dense detail", font:"grand and ornate", props:"wide plains, a distant army, a banner, a storm" } },
+
+  { id:"adventure", group:"حياة", name:"مغامرات", prep:"رواية مغامرات", prepE:"adventure novel",
+    desc:"رحلة وخطر وكنز في الآخر",
+    mood:"حماس وحركة وحماس اكتشاف",
+    palette:"أخضر غابة، برتقالي، أزرق سماء", light:"شمس نهار قوية وظلال ملونة",
+    style:"أنمي مغامرات، حركة واسعة، ألوان مشبعة",
+    font:"عريض حيوي", props:"خريطة قديمة، حبل، جبل، صندوق مقفول",
+    e:{ name:"adventure", mood:"excitement, motion, the thrill of discovery", palette:"forest green, orange, sky blue", light:"strong daylight and colourful shadows", style:"adventure anime, wide motion, saturated colour", font:"bold and lively", props:"an old map, a rope, a mountain, a locked chest" } },
+
+  { id:"ya", group:"حياة", name:"شبابي", prep:"رواية شبابية", prepE:"young adult novel",
+    desc:"سن أول قرارات كبيرة",
+    mood:"طاقة وتردد وأمل مش متأكد",
+    palette:"أزرق فاتح، وردي، أصفر", light:"نور نهار نضيف وظلال خفيفة",
+    style:"أنمي شبابي حديث، ألوان نضيفة، تعبيرات واضحة",
+    font:"حديث ودود", props:"شنطة مدرسية، سماعات، دراجة، سطح بيت",
+    e:{ name:"young adult", mood:"energy, hesitation and uncertain hope", palette:"light blue, pink, yellow", light:"clean daylight and soft shadows", style:"modern young-adult anime, clean colour, clear expressions", font:"modern and friendly", props:"a school bag, headphones, a bicycle, a rooftop" } },
+
+  { id:"kids", group:"حياة", name:"أطفال", prep:"حكاية أطفال", prepE:"children's story",
+    desc:"حكاية بسيطة جميلة للصغار",
+    mood:"بهجة وأمان وخيال بريء",
+    palette:"ألوان باستيل مبهجة", light:"نور ناعم دافي",
+    style:"أنمي أطفال، أشكال بسيطة، خطوط ناعمة",
+    font:"دائري كبير", props:"حيوان صغير، بالون، شجرة، نجوم",
+    e:{ name:"children's story", mood:"joy, safety and innocent imagination", palette:"bright pastels", light:"soft warm light", style:"children's anime, simple shapes, soft outlines", font:"large and round", props:"a small animal, a balloon, a tree, stars" } },
+
+  { id:"religious", group:"حياة", name:"ديني", prep:"رواية دينية", prepE:"religious novel",
+    desc:"إيمان وسؤال روحي وطريق هداية",
+    mood:"سكينة وتأمل وخشوع",
+    palette:"أبيض، أخضر فاتح، ذهبي", light:"نور علوي هادي وشفق",
+    style:"أنمي روحاني نظيف، تفاصيل معمارية إسلامية",
+    font:"نسخي وقور", props:"محراب، سجادة، نور من شباك، سِبق",
+    e:{ name:"religious", mood:"serenity, reflection and humility", palette:"white, pale green, gold", light:"calm overhead light and dawn glow", style:"serene spiritual anime, Islamic architectural detail", font:"dignified calligraphic", props:"a mihrab, a prayer rug, window light, prayer beads" } },
+
+  { id:"rural", group:"أدب", name:"ريفي / تراثي", prep:"رواية ريفية", prepE:"rural novel",
+    desc:"أرض وطين وناس على الفطرة",
+    mood:"دفء الأرض وبساطة فيها قسوة",
+    palette:"أخضر زراعي، طيني، ذهبي قمح", light:"شمس حقل قوية وغبار خفيف",
+    style:"أنمي ريفي، تفاصيل طين ونبات، تدرج دافي",
+    font:"بسيط قوي", props:"حقل، جاموسة، بيت طين، جرّة مية",
+    e:{ name:"rural", mood:"the warmth of land, simplicity with hardship", palette:"crop green, mud, wheat gold", light:"strong field sun and light dust", style:"rural anime, mud and plant detail, warm grading", font:"simple and strong", props:"a field, a water buffalo, a mud-brick house, a water jar" } },
+
+  { id:"dystopia", group:"خيال", name:"ديستوبيا", prep:"رواية ديستوبيا", prepE:"dystopian novel",
+    desc:"عالم بيتحكم في الناس وخوف دايم",
+    mood:"كبت وخوف ونظام بلا وش",
+    palette:"رمادي خرساني، أصفر سام، أسود", light:"نور صناعي قاسي وظلال حادة",
+    style:"أنمي ديستوبي، خرسانة وشاشات، تدرج بارد",
+    font:"مربع قاسي", props:"سور عالي، كاميرا مراقبة، رقم على اليد، مطر رمادي",
+    e:{ name:"dystopian", mood:"oppression, fear and a faceless system", palette:"concrete grey, toxic yellow, black", light:"harsh artificial light and hard shadows", style:"dystopian anime, concrete and screens, cold grading", font:"square and harsh", props:"a high wall, a surveillance camera, a number on a hand, grey rain" } },
+
+  { id:"cyberpunk", group:"خيال", name:"سايبر بانك", prep:"رواية سايبر بانك", prepE:"cyberpunk novel",
+    desc:"مدينة نيوتكنولوجي وجسد بيتباع",
+    mood:"كهرباء ونيون وسرعة مخدرة",
+    palette:"نيون بنفسجي، سيان، أسود", light:"نيون ملوّن وانعكاسات على مية",
+    style:"أنمي سايبربانك، نيون، تفاصيل تقنية عالية",
+    font:"ديجيتال حاد", props:"شرائح تحت الجلد، لوحة نيون، مطر ونيون، دراجة طايرة",
+    e:{ name:"cyberpunk", mood:"electricity, neon and narcotic speed", palette:"neon violet, cyan, black", light:"coloured neon and water reflections", style:"cyberpunk anime, neon, high-tech detail", font:"sharp digital", props:"subdermal chips, a neon sign, rain and neon, a hover bike" } },
+
+  { id:"steampunk", group:"خيال", name:"ستيم بانك", prep:"رواية ستيم بانك", prepE:"steampunk novel",
+    desc:"بخار ونحاس ومحركات قديمة متطورة",
+    mood:"صنعة وهوا بخار وحنين لمستقبل قديم",
+    palette:"نحاسي، بني داكن، ذهبي", light:"نور فوانيس ودخان بخار",
+    style:"أنمي ستيمبانك، نحاس وتروس، تفاصيل ميكانيكية",
+    font:"حديدي مزخرف", props:"تروس، أنابيب بخار، ساعة جيب، نظارة نحاس",
+    e:{ name:"steampunk", mood:"craft, steam and nostalgia for a past future", palette:"copper, dark brown, gold", light:"lantern light and steam haze", style:"steampunk anime, brass and gears, mechanical detail", font:"ornate ironwork", props:"gears, steam pipes, a pocket watch, brass goggles" } },
+
+  { id:"mythic", group:"خيال", name:"أسطوري", prep:"رواية أسطورية", prepE:"mythic novel",
+    desc:"حكاية من زمن الأساطير",
+    mood:"هيبة قديمة وقدر بيحكم",
+    palette:"ذهبي قديم، أزرق ليلي، رملي", light:"نور سماوي ونار قرابين",
+    style:"أنمي أسطوري، نقوش قديمة، تفاصيل رملية",
+    font:"هيروغليفي مزخرف", props:"تمثال قديم، نار، قرابين، رمز مقدس",
+    e:{ name:"mythic", mood:"ancient awe and fate in control", palette:"old gold, night blue, sand", light:"celestial glow and sacrificial fire", style:"mythic anime, ancient carvings, sandy detail", font:"ornate hieroglyphic", props:"an ancient statue, fire, offerings, a sacred symbol" } },
+
+  { id:"spy", group:"تشويق", name:"جاسوسي", prep:"رواية جاسوسية", prepE:"spy novel",
+    desc:"ملفات سرية وهويات مزيفة",
+    mood:"برود محترف وخطر هادي",
+    palette:"رمادي فولاذي، أسود، أخضر زيتي", light:"إضاءة باردة خفيفة وظلال طويلة",
+    style:"أنمي جاسوسي، تكوينات هادية، تفاصيل دقيقة",
+    font:"نظيف رسمي", props:"حقيبة دبلوماسية، سماعة، جواز سفر، ظل مراقب",
+    e:{ name:"spy", mood:"professional cool and quiet danger", palette:"steel grey, black, olive", light:"low cold light and long shadows", style:"spy anime, quiet compositions, precise detail", font:"clean and official", props:"a diplomatic bag, an earpiece, a passport, a watcher's shadow" } },
+
+  { id:"war", group:"تشويق", name:"حربي", prep:"رواية حرب", prepE:"war novel",
+    desc:"جبهة وغبار وقرار بيموت عليه ناس",
+    mood:"ثقل ودم وغبار وصداقة تحت النار",
+    palette:"زيتي، رمادي دخان، برتقالي نار", light:"نور نار وظل دخان كثيف",
+    style:"أنمي حربي، غبار ودخان، تفاصيل عسكرية",
+    font:"عسكري قوي", props:"خوذة، أطلال، علم ممزق، دخان",
+    e:{ name:"war", mood:"weight, blood, dust and friendship under fire", palette:"olive, smoke grey, fire orange", light:"firelight and thick smoke shadow", style:"war anime, dust and smoke, military detail", font:"strong military", props:"a helmet, ruins, a torn flag, smoke" } },
+
+  { id:"medical", group:"تشويق", name:"طبي", prep:"رواية طبية", prepE:"medical novel",
+    desc:"حياة على سرير وقرار في ثانية",
+    mood:"توتر نظيف وأمل بين إيدين",
+    palette:"أبيض طبي، أزرق فاتح، رمادي", light:"نور أبيض نضيف وظلال حادة",
+    style:"أنمي طبي نظيف، تفاصيل معملية",
+    font:"نظيف حديث", props:"سماعة طبية، أشعة، ساعة مراقبة، إيدين معقّمين",
+    e:{ name:"medical", mood:"clean tension and hope in careful hands", palette:"medical white, light blue, grey", light:"clean white light and crisp shadows", style:"clean medical anime, clinical detail", font:"clean and modern", props:"a stethoscope, an x-ray, a monitor, gloved hands" } },
+
+  { id:"sports", group:"حياة", name:"رياضي", prep:"رواية رياضية", prepE:"sports novel",
+    desc:"ملعب وحلم وعرق",
+    mood:"تحدي وطاقة وأمل في الفوز",
+    palette:"أخضر ملعب، أحمر، أبيض", light:"كشافات ملعب قوية",
+    style:"أنمي رياضي، حركة قوية، منظور ديناميكي",
+    font:"عريض رياضي", props:"كرة، شبكة، ملعب، عرق",
+    e:{ name:"sports", mood:"challenge, energy and hope of winning", palette:"pitch green, red, white", light:"strong stadium floodlights", style:"sports anime, strong motion, dynamic perspective", font:"bold athletic", props:"a ball, a net, a stadium, sweat" } },
+
+  { id:"legal", group:"تشويق", name:"قضائي", prep:"رواية قضائية", prepE:"legal novel",
+    desc:"قاعة محكمة وحق بيدافع عن نفسه",
+    mood:"جدل منطقي وتوتر محترم",
+    palette:"خشبي داكن، كريمي، ذهبي خافت", light:"نور قاعة رسمي من فوق",
+    style:"أنمي قضائي رسمي، خشب وورق، تفاصيل هادية",
+    font:"رسمي واضح", props:"منصة قاضي، ملفات، مطرقة، شاهد",
+    e:{ name:"legal", mood:"logical argument and respectful tension", palette:"dark wood, cream, faint gold", light:"formal overhead court light", style:"legal anime, wood and paper, quiet detail", font:"formal and clear", props:"a judge's bench, case files, a gavel, a witness" } },
+
+  { id:"epistolary", group:"أدب", name:"رسائل", prep:"رواية رسائل", prepE:"epistolary novel",
+    desc:"حكاية بتتبني من رسائل",
+    mood:"حميمية وانتظار ولهفة",
+    palette:"ورقي كريمي، حبر أزرق، بني", light:"نور مكتب دافي",
+    style:"أنمي ورقي، خطوط يد، تفاصيل أظرف",
+    font:"يدوي", props:"ظرف مفتوح، حبر، طابع بريد، مكتب",
+    e:{ name:"epistolary", mood:"intimacy, waiting and longing", palette:"cream paper, blue ink, brown", light:"warm desk light", style:"paper-textured anime, handwriting, envelope detail", font:"handwritten", props:"an opened envelope, ink, a postage stamp, a desk" } },
+
+  { id:"stream", group:"أدب", name:"تيار الوعي", prep:"رواية تيار وعي", prepE:"stream-of-consciousness novel",
+    desc:"أفكار بتجري زي النهر",
+    mood:"تشويش شعوري وسيلان داخلي",
+    palette:"أزرق مائي، أبيض، رمادي فاتح", light:"نور مائي متحرك",
+    style:"أنمي سوريالي خفيف، طبقات شفافة، حركة سائلة",
+    font:"متداخل متموج", props:"ماء، انعكاس، نص متداخل، ظلال شفافة",
+    e:{ name:"stream of consciousness", mood:"emotional blur and inner flow", palette:"water blue, white, light grey", light:"moving water-like light", style:"lightly surreal anime, translucent layers, fluid motion", font:"interwoven and wavy", props:"water, reflections, overlapping text, translucent shadows" } },
+
+  { id:"experimental", group:"أدب", name:"تجريبي", prep:"رواية تجريبية", prepE:"experimental novel",
+    desc:"شكل جديد ومحاولة مش مألوفة",
+    mood:"غرابة إبداعية وحيرة ممتعة",
+    palette:"تباين قوي، ألوان صناعية", light:"إضاءة غير طبيعية وزوايا غريبة",
+    style:"أنمي تجريدي، تكوين غير مألوف، طبقات هندسية",
+    font:"هندسي مكسور", props:"أشكال هندسية، تكرار، فراغ، خطوط متقاطعة",
+    e:{ name:"experimental", mood:"creative strangeness and pleasant confusion", palette:"strong contrast, artificial colour", light:"unnatural light and odd angles", style:"abstract anime, unconventional composition, geometric layers", font:"broken geometric", props:"geometric shapes, repetition, void, crossing lines" } },
+
+  { id:"novella", group:"أدب", name:"نوفيلا", prep:"نوفيلا", prepE:"novella",
+    desc:"حكاية قصيرة مركزة",
+    mood:"تكثيف وهدوء وضربة واحدة",
+    palette:"لون واحد قوي وخلفية هادية", light:"مصدر نور واحد",
+    style:"أنمي بسيط مركز، عنصر واحد، مساحة كبيرة",
+    font:"نظيف كبير", props:"عنصر واحد رمزي، فراغ واسع",
+    e:{ name:"novella", mood:"compression, calm and one clean strike", palette:"one strong colour on a quiet ground", light:"a single light source", style:"minimal focused anime, one subject, generous space", font:"clean and large", props:"one symbolic object, wide empty space" } },
+
+  { id:"techno", group:"تشويق", name:"إثارة تقنية", prep:"رواية إثارة تقنية", prepE:"techno-thriller",
+    desc:"كود وسيرفرات وخطر بيتنقل في ثانية",
+    mood:"برود تقني وتوتر رقمي",
+    palette:"أسود، سيان، أخضر تيرمينال", light:"نور شاشات وانعكاس كود",
+    style:"أنمي تقني، شاشات وكود، تفاصيل دقيقة",
+    font:"مونو حاد", props:"شاشات، كود، سيرفر، كابل",
+    e:{ name:"techno-thriller", mood:"technical coolness and digital tension", palette:"black, cyan, terminal green", light:"screen glow and code reflections", style:"technical anime, screens and code, precise detail", font:"sharp mono", props:"screens, code, a server, a cable" } },
+
+  { id:"histfantasy", group:"خيال", name:"فانتازيا تاريخية", prep:"رواية فانتازيا تاريخية", prepE:"historical fantasy novel",
+    desc:"تاريخ حقيقي بسحر مستخبي",
+    mood:"وقار تاريخي ولمسة سحرية",
+    palette:"ذهبي عتيق، أخضر داكن، رملي", light:"شمس قديمة ونور سحري خفيف",
+    style:"أنمي فانتازيا تاريخية، أقمشة وحجر ولمسة سحرية",
+    font:"نسخي مزخرف", props:"قلعة، تعويذة، سيف، خرائط قديمة",
+    e:{ name:"historical fantasy", mood:"historical gravity with a magical touch", palette:"antique gold, dark green, sand", light:"old sunlight and faint magic glow", style:"historical fantasy anime, fabric, stone and magic", font:"ornate calligraphic", props:"a castle, a sigil, a sword, old maps" } },
+
+  { id:"romhist", group:"أدب", name:"رومانسي تاريخي", prep:"رواية رومانسية تاريخية", prepE:"historical romance novel",
+    desc:"حب في زمن قديم بقواعده",
+    mood:"شوق مؤدب وحرارة مكتومة",
+    palette:"خمري، ذهبي، كريمي", light:"نور شموع دافي وظل ناعم",
+    style:"أنمي رومانسي تاريخي، أقمشة فخمة، تدرج دافي",
+    font:"رقيق مزخرف", props:"فستان قديم، رسالة مختومة، شمعة، حديقة",
+    e:{ name:"historical romance", mood:"polite longing and held heat", palette:"burgundy, gold, cream", light:"warm candlelight and soft shadow", style:"historical romance anime, rich fabric, warm grading", font:"delicate ornate", props:"an old dress, a sealed letter, a candle, a garden" } }
+];
+
+DATA.kinds = GENRES;
+</script>
 <script src="./covers.js"></script>
 <script>
 /* مكتبة حمدي خالد للبرومبتات — نسخة تعمل أوفلاين */
@@ -971,8 +1297,15 @@ function libView(){
   h+='<div class="mfc-filters">'+chips.map(function(c){ return '<button class="mfc-chip'+(ui.filter===c[0]?' is-on':'')+'" data-filter="'+c[0]+'">'+c[1]+'</button>'; }).join('')+'</div>';
   h+='<div class="mfc-filter-row"><span class="mfc-filter-label">بالشكل</span>'+DATA.shapes.map(function(s){
     return '<button class="mfc-chip mfc-chip-sm'+(ui.filter==='shape:'+s.id?' is-on':'')+'" data-filter="shape:'+s.id+'">'+esc(s.name)+'</button>';}).join('')+'</div>';
-  h+='<div class="mfc-filter-row"><span class="mfc-filter-label">بالنوع</span>'+DATA.kinds.map(function(k){
-    return '<button class="mfc-chip mfc-chip-sm'+(ui.filter==='kind:'+k.name?' is-on':'')+'" data-filter="kind:'+k.name+'">'+esc(k.name)+'</button>';}).join('')+'</div>';
+  var kGroups={},kOrder=[];
+  DATA.kinds.forEach(function(k){ var g=k.group||'أنواع'; if(!kGroups[g]){ kGroups[g]=[]; kOrder.push(g); } kGroups[g].push(k); });
+  kOrder.forEach(function(g){
+    var ks=kGroups[g];
+    if(ui.q.trim()){ var nd=ui.q.trim(); ks=ks.filter(function(k){ return (k.name+' '+(k.desc||'')).indexOf(nd)>=0; }); }
+    if(!ks.length) return;
+    h+='<div class="mfc-filter-row"><span class="mfc-filter-label">'+esc(g)+'</span>'+ks.map(function(k){
+      return '<button class="mfc-chip mfc-chip-sm'+(ui.filter==='kind:'+k.name?' is-on':'')+'" data-filter="kind:'+esc(k.name)+'">'+esc(k.name)+'</button>';}).join('')+'</div>';
+  });
   if(mine.length) h+='<h2 class="mfc-section">قوالب رواياتي</h2><div class="mfc-grid">'+mine.map(card).join('')+'</div>';
   if(lib.length) h+='<h2 class="mfc-section">مكتبة الأغلفة</h2><div class="mfc-grid">'+lib.map(card).join('')+'</div>';
   if(!list.length) h+='<p class="mfc-empty">مفيش قالب بالاسم ده. جرّب كلمة تانية.</p>';
@@ -1478,4 +1811,4 @@ if ('serviceWorker' in navigator) {
 
 </script>
 </body>
-           </html>
+  </html>

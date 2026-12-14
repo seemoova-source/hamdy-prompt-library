@@ -1168,7 +1168,7 @@ if ('serviceWorker' in navigator) {
 /* قسم «أضف روايتك» — قراءة الملف جوه المتصفح، توليد البرومبت، والنشر بعد المراجعة */
 (function(){
   var LIMIT=50000;
-  var pub={author:'',title:'',desc:'',world:'',style:'',tagline:'',chars:'',note:'',fileName:'',sents:[],open:false,msg:''};
+  var pub={author:'',title:'',desc:'',world:'',style:'',tagline:'',chars:'',note:'',fileName:'',sents:[],open:false,showRaw:false,msg:''};
   var published=null;
 
   /* ---------- تنظيف الحالة القديمة: كانت الخانة بتعرض كود الرواية بدل اسمها ---------- */
@@ -1363,7 +1363,9 @@ if ('serviceWorker' in navigator) {
         +'<div><span>البرومبت</span><strong>'+esc(firstLines(pubPrompt(pub),1))+'</strong></div>'
         +'<div><span>التاريخ</span><strong>'+esc(nowISO().slice(0,16).replace('T',' '))+'</strong></div>'
         +'</div>'
-        +'<textarea readonly class="mfc-hiddenbox" id="mfc-pubbox">'+esc(pubMessage())+'</textarea>'
+        +(pub.showRaw?'<p class="mfc-hint">النسخ التلقائي مقفول هنا — النص اهو، حدده وانسخه بإيدك (Ctrl+C أو ⌘+C).</p>'
+            +'<textarea readonly class="mfc-copybox" id="mfc-pubbox">'+esc(pubMessage())+'</textarea>'
+            :'<textarea readonly class="mfc-hiddenbox" id="mfc-pubbox">'+esc(pubMessage())+'</textarea>')
         +'<div class="mfc-panel-foot"><a class="mfc-gold" href="https://t.me/HamdiAppsbot" target="_blank" rel="noopener">افتح @HamdiAppsbot</a>'
         +'<button class="mfc-btn" data-pubcopy="1">انسخ الطلب</button></div></div>':'')
      +'</section></div>';
@@ -1409,14 +1411,15 @@ if ('serviceWorker' in navigator) {
       render();
       var box=document.getElementById('mfc-pubbox'), ok=false;
       if(box){ try{ box.focus(); box.select(); ok=document.execCommand('copy'); }catch(err){ ok=false; } }
-      pub.msg=ok?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'دوس «انسخ الطلب» الأول، وبعدين افتح البوت والصقه.';
-      var m=document.querySelector('.mfc-msg'); if(m) m.textContent=pub.msg; else render();
+      pub.msg=ok?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'النسخ التلقائي مقفول هنا — النص قدامك تحت، حدده وانسخه بإيدك.';
+      pub.showRaw=!ok;
+      render();
       return;
     }
     if(t.hasAttribute('data-pubcopy')){
       var b=document.getElementById('mfc-pubbox'), ok2=false;
       if(b){ try{ b.focus(); b.select(); ok2=document.execCommand('copy'); }catch(err2){ ok2=false; } }
-      pub.msg=ok2?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'مقدرتش أنسخ هنا — حدد النص من لوحة «انسخ الطلب» بإيدك.';
+      pub.msg=ok2?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'النص محدد تحت — اضغط Ctrl+C (أو ⌘+C).';
       render(); return;
     }
   });
@@ -1475,4 +1478,4 @@ if ('serviceWorker' in navigator) {
 
 </script>
 </body>
-      </html>
+           </html>

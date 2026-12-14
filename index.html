@@ -181,6 +181,13 @@ body { background: #07080a; }
 .mfc-gold { padding: 11px 18px; border-radius: 12px; border: 1px solid #e8cd8b; cursor: pointer;
   background: linear-gradient(180deg, #f2dba2, #c99b3f); color: #14100a; font-weight: 700; font-size: 13.5px; font-family: inherit; }
 .mfc-gold:hover { filter: brightness(1.05); }
+.mfc-copypanel { margin-top: 14px; border: 1px solid rgba(216,178,92,.45); border-radius: 14px; background: #0b0d10; padding: 12px; }
+.mfc-copypanel-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.mfc-copypanel-head strong { color: #f5e3b4; font-size: 13.5px; }
+.mfc-copypanel-head span { color: #a2988a; font-size: 11.5px; line-height: 1.7; }
+.mfc-copybox { width: 100%; min-height: 190px; resize: vertical; background: #07080a; color: #f6efdd;
+  border: 1px solid rgba(216,178,92,.25); border-radius: 10px; padding: 12px; font-size: 13.5px;
+  line-height: 1.9; font-family: inherit; direction: rtl; }
 
 </style>
 </head>
@@ -872,7 +879,7 @@ var state={favs:[],vals:{}};
 try{ var raw=localStorage.getItem(LS); if(raw) state=JSON.parse(raw); }catch(e){}
 if(!state.favs) state.favs=[]; if(!state.vals) state.vals={};
 function save(){ try{ localStorage.setItem(LS,JSON.stringify(state)); }catch(e){} }
-var ui={q:'', filter:'all', lang:'a', msg:''};
+var ui={q:'', filter:'all', lang:'a', msg:'', copyOpen:false};
 
 function orn(){ return '<div class="mfc-orn" aria-hidden="true"><span></span><i>◆</i><span></span></div>'; }
 function head(){
@@ -951,7 +958,10 @@ function tplView(tpl){
    +'<button class="mfc-chip mfc-chip-sm'+(ui.lang==='e'?' is-on':'')+'" data-lang="e">English</button></div></div>'
    +'<p class="mfc-preview-hint">البرومبت بيتكوّن قدامك، بنفس الكلمات في كل مرة.'+(ui.lang==='e'?' النسخة الإنجليزي بتستخدم نفس القيم اللي كتبتها فوق، فاكتبها بالإنجليزي لو المولّد محتاج كده.':'')+'</p>'
    +'<pre class="mfc-out" dir="'+(ui.lang==='a'?'rtl':'ltr')+'">'+esc(prompt)+'</pre>'
-   +'<div class="mfc-panel-foot"><button class="mfc-gold" data-copy="1">انسخ البرومبت</button></div></section></div>';
+   +'<div class="mfc-panel-foot"><button class="mfc-gold" data-copy="1">انسخ البرومبت</button>'
+   +(ui.copyOpen?'<button class="mfc-btn" data-copyclose="1">قفل لوحة النص</button>':'')+'</div>'
+   +(ui.copyOpen?'<div class="mfc-copypanel"><div class="mfc-copypanel-head"><strong>النص جاهز</strong><span>لو النسخ التلقائي ما اشتغلش: النص كله محدد — اضغط Ctrl+C (أو ⌘+C).</span></div><textarea readonly class="mfc-copybox" id="mfc-copybox">'+esc(prompt)+'</textarea></div>':'')
+   +'</section></div>';
   h+='<p class="mfc-note">'+esc(DATA.ui.note)+'</p>';
   return h;
 }
@@ -968,7 +978,7 @@ function render(){
   if(!tpl){ var q=document.getElementById('q'); if(q){ q.addEventListener('input',function(e){ ui.q=e.target.value; var pos=e.target.selectionStart; render(); var q2=document.getElementById('q'); if(q2){q2.focus(); q2.setSelectionRange(pos,pos);} }); } }
 }
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt]');
+  var t=e.target.closest('[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt]');
   if(!t) return;
   if(t.hasAttribute('data-open')){ var id=t.getAttribute('data-open'); if(!state.vals[id]) state.vals[id]=defaultsFor(TEMPLATES.filter(function(x){return x.id===id;})[0]); save(); location.hash='#/t/'+id; render(); return; }
   if(t.hasAttribute('data-fav')){ var fid=t.getAttribute('data-fav'); var i=state.favs.indexOf(fid); if(i<0) state.favs.push(fid); else state.favs.splice(i,1); save(); render(); return; }
@@ -982,29 +992,22 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-clear')){ var d=defaultsFor(tpl); tpl.fields.forEach(function(f){ if(f.type==='text'||f.type==='area') d[f.id]=''; }); state.vals[tpl.id]=d; save(); ui.msg=''; render(); return; }
   if(t.hasAttribute('data-copy')){
     var text=compose(tpl,v,ui.lang);
-    var sel=function(){
-      var pre=document.querySelector('.mfc-out');
-      if(!pre) return false;
-      try{
-        var r=document.createRange(); r.selectNodeContents(pre);
-        var g=window.getSelection(); g.removeAllRanges(); g.addRange(r);
-        return true;
-      }catch(e){ return false; }
-    };
-    var copied=false;
-    try{
-      var ta=document.createElement('textarea'); ta.value=text;
-      ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      copied=document.execCommand('copy'); ta.remove();
-    }catch(e1){ copied=false; }
-    if(copied){ ui.msg='اتنسخ. جاهز تحطه في أي مولّد صور.'; render(); return; }
-    var picked=sel();
-    ui.msg = picked ? 'النص محدد بالكامل — اضغط Ctrl+C (أو ⌘+C) وهو هيتنسخ.' : 'حدد النص من الخانة اللي تحت واضغط Ctrl+C.';
-    var pre=document.querySelector('.mfc-out');
-    var t2=document.querySelector('.mfc-tpl-head .mfc-msg') || document.querySelector('.mfc-msg');
-    if(t2){ t2.textContent=ui.msg; } else { render(); }
+    ui.copyOpen=true; ui.msg='';
+    state.vals[tpl.id]=v; save();
+    render();
+    var box=document.getElementById('mfc-copybox');
+    var ok=false;
+    if(box){
+      try{ box.focus(); box.select(); box.setSelectionRange(0, box.value.length); ok=document.execCommand('copy'); }catch(e1){ ok=false; }
+      if(!ok){ try{ box.focus(); box.select(); }catch(e2){} }
+    }
+    ui.msg = ok ? 'اتنسخ تلقائيًا، والنص قدامك كمان لو حبيت تنسخه بإيدك.' : 'النص كامل ومحدد تحت — اضغط Ctrl+C (أو ⌘+C) وهو هيتنسخ.';
+    var m=document.querySelector('.mfc-msg');
+    if(m){ m.textContent=ui.msg; } else { render(); }
     return;
+  }
+  if(t.hasAttribute('data-copyclose')){
+    ui.copyOpen=false; ui.msg=''; render(); return;
   }
   if(t.hasAttribute('data-dl')){
     var txt=compose(tpl,v,ui.lang);
@@ -1037,7 +1040,7 @@ document.addEventListener('input',function(e){
   var pre=document.querySelector('.mfc-out'); if(pre){ pre.textContent=compose(tpl,v,ui.lang); }
   var meta=document.querySelector('.mfc-tpl-head .mfc-card-meta'); if(meta){ var sp=meta.querySelectorAll('span'); if(sp.length>3) sp[3].textContent=pre.textContent.length+' حرف'; }
 });
-window.addEventListener('hashchange',function(){ ui.msg=''; render(); window.scrollTo(0,0); });
+window.addEventListener('hashchange',function(){ ui.msg=''; ui.copyOpen=false; render(); window.scrollTo(0,0); });
 render();
 
 </script>

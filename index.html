@@ -257,6 +257,12 @@ body { background: #07080a; }
 .mfc-pubcard { padding: 14px; }
 .mfc-pubcard h3 { margin: 6px 0 2px; font-size: 15px; color: #f5e3b4; }
 .mfc-pubcard p { margin: 6px 0 0; font-size: 12px; color: #a2988a; line-height: 1.8; }
+.mfc-grouphead { margin: 16px 0 6px; font-size: 12.5px; color: #f5e3b4; font-weight: 700; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.mfc-grouphead span { font-size: 10.5px; color: #8d8577; font-weight: 400; }
+.mfc-n7search { width: 100%; margin: 4px 0 6px; background: #07080a; color: #f6efdd; border: 1px solid rgba(216,178,92,.28); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; font-family: inherit; }
+.mfc-n7count { margin: 0 0 4px; font-size: 10.5px; color: #b9985a; min-height: 14px; }
+.mfc-cover.noimg span { padding: 16px 4px; font-size: 10.5px; line-height: 1.35; }
+.mfc-coverquote { display: block; font-size: 10.5px; color: #b9985a; line-height: 1.7; margin-top: 4px; }
 
 </style>
 </head>
@@ -641,6 +647,7 @@ var DATA = {
       ],
       lines: [
         { a: "صمّم شخصية «{{c.name}}» من رواية «{{t.title}}»، صورة فخمة، {{f.bg}}.", e: "Design the character «{{c.name}}» from the novel «{{t.title}}», luxury portrait, {{f.bg}}." },
+        { a: "الرواية: «{{t.title}}» — {{t.sub}}، والنوع: {{t.genre}}.", e: "The novel: «{{t.title}}» — {{t.sub}}, genre: {{t.genre}}." },
         { a: "الدور: {{c.role}}.", e: "Role: {{c.role}}." },
         { a: "العمر والبنية: {{f.age}}.", e: "Age and build: {{f.age}}." },
         { a: "الوجه: {{f.face}}.", e: "Face: {{f.face}}." },
@@ -1271,14 +1278,16 @@ function todVal(tpl,v,key){
 
 </script>
 <script src="./covers.js"></script>
+<script src="./novels7.js"></script>
 <script>
 /* مكتبة حمدي خالد للبرومبتات — نسخة تعمل أوفلاين */
 function norm(s){ return String(s||'').replace(/[«»"'’“”\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase(); }
-function novelById(id){ return DATA.novels.filter(function(n){return n.id===id;})[0] || null; }
+function allNovels(){ var a=DATA.novels.slice(); if(typeof NOVELS7!=='undefined'&&NOVELS7&&NOVELS7.length) a=a.concat(NOVELS7); return a; }
+function novelById(id){ return allNovels().filter(function(n){return n.id===id;})[0] || null; }
 function novelOf(v){ return novelById(v.novelId); }
-function matchNovel(text){ var t=norm(text); if(!t) return null;
-  return DATA.novels.filter(function(n){ return norm(n.title)===t; })[0] ||
-         DATA.novels.filter(function(n){ return norm(n.title).indexOf(t)===0 && t.length>3; })[0] || null; }
+function matchNovel(text){ var t=norm(text); if(!t) return null; var all=allNovels();
+  return all.filter(function(n){ return norm(n.title)===t; })[0] ||
+         all.filter(function(n){ return norm(n.title).indexOf(t)===0 && t.length>3; })[0] || null; }
 function matchChar(n,text){ if(!n) return null; var t=norm(text); if(!t) return null;
   return (n.chars||[]).filter(function(c){ return norm(c.name)===t; })[0] || null; }
 function charOf(n,v){ if(!n) return null; var cs=n.chars||[]; return cs.filter(function(c){return c.id===v.charId;})[0] || null; }
@@ -1310,8 +1319,8 @@ function defaultsFor(tpl){
     if(f.type==='canon'){ v[f.id]=(c&&c.c&&c.c[f.key])?c.c[f.key].a:''; return; }
     if(f.auto==='title') v[f.id]=novel.title;
     else if(f.auto==='sub') v[f.id]=novel.sub;
-    else if(f.auto==='hook') v[f.id]=DATA.hooks[novel.id]||novel.sub;
-    else if(f.auto==='opening') v[f.id]=DATA.openings[novel.id]||'';
+    else if(f.auto==='hook') v[f.id]=DATA.hooks[novel.id]||novel.hk||novel.sub;
+    else if(f.auto==='opening') v[f.id]=DATA.openings[novel.id]||novel.op||'';
     else if(f.type==='chips') v[f.id]=f.def||(f.options||[])[0]||'';
     else v[f.id]=f.def||'';
   });
@@ -1329,8 +1338,8 @@ function applyNovel(tpl,v,text){
   tpl.fields.forEach(function(f){
     if(f.auto==='title') next[f.id]=novel?novel.title:text;
     else if(f.auto==='sub') next[f.id]=novel?novel.sub:'';
-    else if(f.auto==='hook') next[f.id]=novel?(DATA.hooks[novel.id]||novel.sub):'';
-    else if(f.auto==='opening') next[f.id]=novel?(DATA.openings[novel.id]||''):'';
+    else if(f.auto==='hook') next[f.id]=novel?(DATA.hooks[novel.id]||novel.hk||novel.sub):'';
+    else if(f.auto==='opening') next[f.id]=novel?(DATA.openings[novel.id]||novel.op||''):'';
     else if(f.type==='canon') next[f.id]=(c&&c.c&&c.c[f.key])?c.c[f.key].a:'';
   });
   if(novel){ next.n_world=''; next.n_style=''; }
@@ -1368,7 +1377,7 @@ function fill(line,lang,tpl,v){
     else if(root==='n'){ if(novel){ val=novel.L[key]?novel.L[key][lang]:''; }
       else { if(key==='world') val=v.n_world||''; else if(key==='palette'||key==='style') val=v.n_style||''; else val=''; } }
     else if(root==='t') val=key==='title'?(novel?novel.title:(v.novel||'')):key==='sub'?(novel?novel.sub:(v.tagline||'')):key==='genre'?(novel?novel.genre:''):'';
-    else if(root==='c'){ if(key==='name') val=novel?(c?c.name:''):(v.char||''); else if(key==='role') val=(novel&&c)?c.role:''; else val=canonText(v,key,lang); }
+    else if(root==='c'){ if(key==='name') val=novel?(c?c.name:(v.char||'')):(v.char||''); else if(key==='role') val=(novel&&c)?c.role:(v.role||''); else val=canonText(v,key,lang); }
     else if(root==='s') val=lang==='a'?(shape[key]||''):((shape.e&&shape.e[key]!==undefined)?shape.e[key]:(shape[key]||''));
     else if(root==='k') val=lang==='a'?(kind[key]||''):((kind.e&&kind.e[key]!==undefined)?kind.e[key]:(kind[key]||''));
     else if(root==='tod') val=todVal(tpl,v,key);
@@ -1401,7 +1410,7 @@ function orn(){ return '<div class="mfc-orn" aria-hidden="true"><span></span><i>
 function head(){
   return '<header class="mfc-head"><div class="mfc-brand"><span class="mfc-mark">◆</span><div>'
     +'<h1>'+esc(DATA.brand.name)+'</h1><p>'+esc(DATA.brand.tag)+'</p></div></div>'
-    +'<div class="mfc-counts"><span><b>'+TEMPLATES.length+'</b> قالب</span><span><b>'+DATA.novels.length+'</b> رواية</span>'
+    +'<div class="mfc-counts"><span><b>'+TEMPLATES.length+'</b> قالب</span><span><b>'+allNovels().length+'</b> رواية</span>'
     +'<span><b>'+DATA.shapes.length+'</b> أشكال</span><span><b>'+DATA.kinds.length+'</b> أنواع</span></div></header>';
 }
 function libView(){
@@ -1449,7 +1458,8 @@ function libView(){
 function coverBox(v){
   var n=novelOf(v);
   if(n){
-    return '<div class="mfc-coverbox"><img src="'+(COVERS[n.id]||'')+'" alt="غلاف '+esc(n.title)+'"><div><strong>'+esc(n.title)+'</strong><span>'+esc(n.sub||'')+'</span></div></div>';
+    return '<div class="mfc-coverbox"><img src="'+esc(COVERS[n.id]||n.thumb||'')+'" alt="غلاف '+esc(n.title)+'" onerror="this.style.display=\'none\'"><div><strong>'+esc(n.title)+'</strong><span>'+esc(n.sub||'')+'</span>'
+      +(n.hk?'<span class="mfc-coverquote">من الرواية: «'+esc(n.hk)+'»</span>':'')+'</div></div>';
   }
   return '<div class="mfc-coverbox is-empty"><div class="mfc-coverph">غلاف روايتك هيظهر هنا</div></div>';
 }
@@ -1497,18 +1507,28 @@ function fieldView(tpl,v,f,i,canon){
   var badge=meta?(meta.s==='t'?'<span class="mfc-badge is-text">من النص</span>':'<span class="mfc-badge">مثبّت</span>'):'';
   var body='';
   if(f.type==='novel'){
+    var n7=(typeof NOVELS7!=='undefined'&&NOVELS7)?NOVELS7:[];
     body='<input list="dl-novels" data-f="'+f.id+'" value="'+esc(val)+'" placeholder="اكتب اسم روايتك، أو دوس على غلاف من تحت">'
-      +'<datalist id="dl-novels">'+DATA.novels.map(function(n){return '<option value="'+esc(n.title)+'"></option>';}).join('')+'</datalist>'
+      +'<datalist id="dl-novels">'+DATA.novels.concat(n7).map(function(n){return '<option value="'+esc(n.title)+'"></option>';}).join('')+'</datalist>'
+      +'<p class="mfc-grouphead">روايات حمدي الـ١١ <span>'+DATA.novels.length+' رواية — غلاف حقيقي لكل واحدة</span></p>'
       +'<div class="mfc-covers">'+DATA.novels.map(function(n){
           return '<button type="button" class="mfc-cover'+(v.novelId===n.id?' is-on':'')+'" data-pick="'+esc(n.title)+'" title="'+esc(n.title)+'">'
             +'<img src="'+(COVERS[n.id]||'')+'" alt="غلاف '+esc(n.title)+'" loading="lazy"><span>'+esc(n.title)+'</span></button>';
         }).join('')+'</div>'
+      +(n7.length?'<p class="mfc-grouphead">روايات الـ٧ فصول <span>'+n7.length+' رواية — أغلفتها من موقعها، والبرومبت من نصها</span></p>'
+        +'<input id="n7search" class="mfc-n7search" placeholder="ابحث بالاسم أو النوع أو المكان…">'
+        +'<p class="mfc-n7count" id="n7count"></p>'
+        +'<div class="mfc-covers" id="n7grid">'+n7.map(function(n){
+            return '<button type="button" class="mfc-cover mfc-n7'+(v.novelId===n.id?' is-on':'')+'" data-pick="'+esc(n.title)+'" data-s="'+esc(norm(n.title+' '+n.genre+' '+(n.sub||'')))+'" title="'+esc(n.title+' — '+(n.sub||''))+'"'
+              +'><img src="'+esc(n.thumb||'')+'" alt="غلاف '+esc(n.title)+'" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\');this.remove();"><span>'+esc(n.title)+'</span></button>';
+          }).join('')+'</div>'
+        :'')
       +coverBox(v)
       +(v.novelId?'':extraFields(v));
   }
   else if(f.type==='char'){ var nv=novelOf(v); var cs=nv?(nv.chars||[]):[]; body='<input list="dl-chars" data-f="'+f.id+'" value="'+esc(val)+'" placeholder="اسم الشخصية">'
       +'<datalist id="dl-chars">'+cs.map(function(c){return '<option value="'+esc(c.name)+'"></option>';}).join('')+'</datalist>'
-      +(cs.length?'':'<p class="mfc-hint">رواية جديدة: اكتب اسم الشخصية ووصفها في الخانات اللي تحت.</p>'); }
+      +(cs.length?'':'<p class="mfc-hint">'+(nv&&nv.thumb?'روايات الـ٧ فصول لسه من غير تحليل شخصيات: اكتب اسم البطل ووصفه في الخانات اللي تحت، والبرومبت هيستخدم اللي تكتبه.':'رواية جديدة: اكتب اسم الشخصية ووصفها في الخانات اللي تحت.')+'</p>'); }
   else if(f.type==='chips'){ body='<div class="mfc-chipset">'+(f.options||[]).map(function(o){return '<button class="mfc-chip mfc-chip-sm'+(val===o?' is-on':'')+'" data-opt="'+f.id+'" data-val="'+esc(o)+'">'+esc(o)+'</button>';}).join('')+'</div>'; }
   else if(f.type==='area'){ body='<textarea rows="4" data-f="'+f.id+'">'+esc(val)+'</textarea>'; }
   else { body='<input data-f="'+f.id+'" value="'+esc(val)+'">'; }
@@ -1555,6 +1575,13 @@ function render(){
   var body=tpl?tplView(tpl):libView();
   app.innerHTML=head()+orn()+body+'<footer class="mfc-foot">'+orn()+'<p>مكتبة حمدي خالد. كل الأوصاف متسحبة من نصوص رواياتي، والقيم بتتحفظ في المتصفح من غير تسجيل.</p></footer>';
   if(!tpl){ var q=document.getElementById('q'); if(q){ q.addEventListener('input',function(e){ ui.q=e.target.value; var pos=e.target.selectionStart; render(); var q2=document.getElementById('q'); if(q2){q2.focus(); q2.setSelectionRange(pos,pos);} }); } }
+  else { var s7=document.getElementById('n7search'); if(s7){ s7.addEventListener('input',function(e){ n7Filter(e.target.value); }); } }
+}
+function n7Filter(q){
+  var t=norm(q), grid=document.getElementById('n7grid'); if(!grid) return;
+  var items=grid.querySelectorAll('.mfc-n7'), shown=0;
+  for(var i=0;i<items.length;i++){ var it=items[i]; var s=it.getAttribute('data-s')||''; var ok=!t||s.indexOf(t)>=0; it.style.display=ok?'':'none'; if(ok) shown++; }
+  var c=document.getElementById('n7count'); if(c) c.textContent = t ? (shown+' رواية من '+items.length) : '';
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt],[data-pick]');
@@ -2123,4 +2150,4 @@ if ('serviceWorker' in navigator) {
 
 </script>
 </body>
-    </html>
+  </html>

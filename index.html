@@ -1289,6 +1289,7 @@ function todVal(tpl,v,key){
 </script>
 <script src="./covers.js"></script>
 <script src="./novels7.js"></script>
+<script src="./fonts.js"></script>
 <script>
 /* مكتبة حمدي خالد للبرومبتات — نسخة تعمل أوفلاين */
 function norm(s){ return String(s||'').replace(/[«»"'’“”\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase(); }
@@ -2175,6 +2176,106 @@ function genUrlFor(prompt,w,h,seed){
   return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(String(prompt||'').slice(0,900))
     +'?model=sana&width='+w+'&height='+h+'&nologo=true&seed='+seed;
 }
+/* برومبت الرسم بس: بنشيل كل سطر بيتكلم عن كتابة أو خط أو اسم مؤلف، وبنطلب صريح إن مفيش أي حروف */
+function composeArt(tpl,v){
+  var lines=[];
+  (tpl.lines||[]).forEach(function(l){
+    var src=l.e||l.a;
+    if(/\{\{f\.title\}\}|\{\{f\.tagline\}\}|\{\{brand\.author\}\}|typeface|Arabic face/.test(src)) return;
+    var f=fill(src,'e',tpl,v);
+    if(f&&f.trim()) lines.push(f.trim());
+  });
+  lines.push('The image is artwork only: no text, no letters, no words, no writing, no title, no caption, no signature, no logo, no watermark anywhere. Leave a clean empty band across the top and another across the bottom.');
+  return lines.join('\n\n');
+}
+/* ---- تركيب النص العربي على الصورة ---- */
+var FONT_OK=false;
+function loadFonts(){
+  if(FONT_OK) return Promise.resolve(true);
+  if(typeof FONTS==='undefined'||!window.FontFace) return Promise.resolve(false);
+  try{
+    var f1=new FontFace('HamdyTitle','url('+FONTS.title+')');
+    var f2=new FontFace('HamdyName','url('+FONTS.name+')');
+    document.fonts.add(f1); document.fonts.add(f2);
+    return Promise.all([f1.load(),f2.load()]).then(function(){ FONT_OK=true; return true; }).catch(function(){ return false; });
+  }catch(e){ return Promise.resolve(false); }
+}
+function goldFill(g,y1,y2){
+  var gr=g.createLinearGradient(0,y1,0,y2);
+  gr.addColorStop(0,'#f7e6b8'); gr.addColorStop(.45,'#e2c078'); gr.addColorStop(.55,'#c99b3f'); gr.addColorStop(1,'#f2dba2');
+  return gr;
+}
+function wrapLines(g,text,maxW,maxLines){
+  var words=String(text||'').split(/\s+/).filter(Boolean), lines=[], cur='';
+  for(var i=0;i<words.length;i++){
+    var t=cur?cur+' '+words[i]:words[i];
+    if(g.measureText(t).width<=maxW||!cur){ cur=t; } else { lines.push(cur); cur=words[i]; }
+  }
+  if(cur) lines.push(cur);
+  if(lines.length>maxLines){
+    var keep=lines.slice(0,maxLines); keep[maxLines-1]=keep[maxLines-1]+'…'; lines=keep;
+  }
+  return lines;
+}
+function drawCover(g,W,H,opts,haveFonts){
+  var m=Math.min(W,H);
+  var i1=m*0.030, i2=m*0.046, lw1=Math.max(2,m*0.0055), lw2=Math.max(1,m*0.0022);
+  /* إطار ذهبي مزدوج */
+  g.strokeStyle=goldFill(g,0,H); g.lineWidth=lw1;
+  g.strokeRect(i1,i1,W-i1*2,H-i1*2);
+  g.lineWidth=lw2; g.globalAlpha=.9;
+  g.strokeRect(i2,i2,W-i2*2,H-i2*2);
+  g.globalAlpha=1;
+  var narrow=(W/H)<0.42;
+  var title=String(opts.title||'').trim();
+  var author=String(opts.author||'حمدي خالد').trim();
+  if(!haveFonts) return;
+  g.textAlign='center'; g.textBaseline='middle';
+  g.shadowColor='rgba(0,0,0,.55)'; g.shadowBlur=m*0.012;
+  g.fillStyle=goldFill(g,i2,H*0.35);
+  if(narrow){
+    /* ظهر الكتاب: العنوان رأسي */
+    var size=Math.min(W*0.52,H*0.11);
+    g.font='700 '+size+'px HamdyTitle, serif';
+    g.save(); g.translate(W/2,H*0.44); g.rotate(-Math.PI/2);
+    g.fillText(title,W*0.0>0?0:0,0);
+    g.restore();
+    g.font='400 '+(size*0.5)+'px HamdyName, serif';
+    g.fillText(author,W/2,H*0.93);
+    g.shadowBlur=0; return;
+  }
+  var tSize=Math.min(W*0.115,H*0.085);
+  g.font='700 '+tSize+'px HamdyTitle, serif';
+  var lines=wrapLines(g,title,W-i2*2-m*0.05,2);
+  var lineH=tSize*1.28;
+  var topY=i2+m*0.05+tSize*0.62;
+  lines.forEach(function(ln,i){ g.fillText(ln,W/2,topY+i*lineH); });
+  /* اسم المؤلف */
+  var aSize=Math.min(tSize*0.44,W*0.055);
+  g.font='400 '+aSize+'px HamdyName, serif';
+  g.fillText(author,W/2,H-i2-m*0.055);
+  g.shadowBlur=0;
+}
+function composeImage(blob,opts){
+  return loadFonts().then(function(ok){
+    return new Promise(function(res){
+      var img=new Image(), u=URL.createObjectURL(blob);
+      img.onload=function(){
+        try{
+          var cut=Math.round(img.height*0.03);
+          var W=img.width, H=img.height-cut;
+          var c=document.createElement('canvas'); c.width=W; c.height=H;
+          var g=c.getContext('2d');
+          g.drawImage(img,0,0,img.width,img.height,0,0,W,H);
+          drawCover(g,W,H,opts,ok);
+          c.toBlob(function(b){ URL.revokeObjectURL(u); res(b||blob); },'image/jpeg',0.93);
+        }catch(e){ URL.revokeObjectURL(u); res(blob); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(u); res(blob); };
+      img.src=u;
+    });
+  });
+}
 function genFetch(url, tries){
   return fetch(url, {mode:'cors'}).then(function(r){
     if(r.ok) return r.blob();
@@ -2215,10 +2316,12 @@ function genStart(tpl,v){
   if(GEN.busy) return;
   GEN.busy=true; GEN.url=''; GEN.blob=null; GEN.msg=''; GEN.saved=false;
   GEN.tplId=tpl.id; GEN.tplName=tpl.name; GEN.title=(v.title||v.novel||'');
-  GEN.prompt=compose(tpl,v,'e');
+  GEN.prompt=composeArt(tpl,v);
   var sz=genSize(tpl,v); GEN.w=sz[0]; GEN.h=sz[1];
   genPaint();
   genFetch(genUrlFor(GEN.prompt,GEN.w,GEN.h,Math.floor(Math.random()*1000000)),1).then(function(b){
+    return composeImage(b,{title:(v.title||v.novel||tpl.name), author:'حمدي خالد'});
+  }).then(function(b){
     GEN.blob=b; GEN.url=URL.createObjectURL(b); GEN.busy=false; GEN.msg=''; genPaint();
     var el=document.getElementById('mfc-gen'); if(el) el.scrollIntoView({block:'center'});
   }).catch(function(){

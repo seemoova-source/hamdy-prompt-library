@@ -213,6 +213,11 @@ body { background: #07080a; }
   line-height: 1.9; font-family: inherit; direction: rtl; }
 .mfc-field input[type=file] { width: 100%; font-size: 12px; color: #c9b98f; background: #07080a;
   border: 1px dashed rgba(216,178,92,.35); border-radius: 10px; padding: 10px; font-family: inherit; }
+.mfc-hiddenbox { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+.mfc-pubsummary { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.mfc-pubsummary div { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid rgba(216,178,92,.12); padding-bottom: 6px; }
+.mfc-pubsummary span { font-size: 11px; color: #b9985a; min-width: 58px; }
+.mfc-pubsummary strong { font-size: 12.5px; color: #f0e6d2; font-weight: 500; line-height: 1.8; }
 .mfc-pubcard { padding: 14px; }
 .mfc-pubcard h3 { margin: 6px 0 2px; font-size: 15px; color: #f5e3b4; }
 .mfc-pubcard p { margin: 6px 0 0; font-size: 12px; color: #a2988a; line-height: 1.8; }
@@ -1300,6 +1305,10 @@ if ('serviceWorker' in navigator) {
     out.push('ممنوع: أي كتابة زيادة، شعارات، علامات مائية، وجوه مشوّهة، أو أي عنصر من رواية تانية.');
     return out.join('\n\n');
   }
+  function firstLines(t,n){
+    var ls=String(t||'').split('\n').map(function(x){return x.trim();}).filter(Boolean).slice(0,n);
+    return ls.join(' / ');
+  }
   function nowISO(){
     var d=new Date(), off=-d.getTimezoneOffset(), s=off>=0?'+':'-', h=Math.floor(Math.abs(off)/60), mi=Math.abs(off)%60;
     function p(n){ return (n<10?'0':'')+n; }
@@ -1346,10 +1355,17 @@ if ('serviceWorker' in navigator) {
      +'<div class="mfc-panel-foot"><button class="mfc-gold" data-publish="1">انشر روايتك</button>'
      +(pub.open?'<button class="mfc-btn" data-pubclose="1">قفل الرسالة</button>':'')+'</div>'
      +(pub.msg?'<p class="mfc-msg">'+esc(pub.msg)+'</p>':'')
-     +(pub.open?'<div class="mfc-copypanel"><div class="mfc-copypanel-head"><strong>رسالة النشر جاهزة</strong><span>افتح شات البوت، الصق الرسالة، وابعتها. مش هتتنشر غير بعد ما نراجعها.</span></div>'
-        +'<textarea readonly class="mfc-copybox" id="mfc-pubbox">'+esc(pubMessage())+'</textarea>'
+     +(pub.open?'<div class="mfc-copypanel"><div class="mfc-copypanel-head"><strong>الطلب جاهز</strong><span>دوس «افتح @HamdiAppsbot» والصق الطلب في الشات وابعته. مش هتتنشر غير بعد المراجعة.</span></div>'
+        +'<div class="mfc-pubsummary">'
+        +'<div><span>الرواية</span><strong>'+esc((pub.title||'').trim())+'</strong></div>'
+        +(pub.author.trim()?'<div><span>الكاتب</span><strong>'+esc(pub.author.trim())+'</strong></div>':'')
+        +(pub.desc.trim()?'<div><span>الوصف</span><strong>'+esc(firstLines(pub.desc,2))+'</strong></div>':'')
+        +'<div><span>البرومبت</span><strong>'+esc(firstLines(pubPrompt(pub),1))+'</strong></div>'
+        +'<div><span>التاريخ</span><strong>'+esc(nowISO().slice(0,16).replace('T',' '))+'</strong></div>'
+        +'</div>'
+        +'<textarea readonly class="mfc-hiddenbox" id="mfc-pubbox">'+esc(pubMessage())+'</textarea>'
         +'<div class="mfc-panel-foot"><a class="mfc-gold" href="https://t.me/HamdiAppsbot" target="_blank" rel="noopener">افتح @HamdiAppsbot</a>'
-        +'<button class="mfc-btn" data-pubcopy="1">انسخ الرسالة</button></div></div>':'')
+        +'<button class="mfc-btn" data-pubcopy="1">انسخ الطلب</button></div></div>':'')
      +'</section></div>';
     h+='<p class="mfc-note">'+esc(DATA.ui.note)+'</p>';
     return h;
@@ -1435,7 +1451,7 @@ if ('serviceWorker' in navigator) {
       render();
     }).catch(function(err){
       var m=err&&err.message;
-      pub.note = m==='pdf' ? 'ملفات PDF مش مدعومة دلوقتي — حوّلها Word (.docx) أو انسخ الوصف بإيدك.'
+      pub.note = m==='pdf' ? 'حوّل الملف لـ Word (.docx) أو الصق الوصف هنا — أسرع وأنظف.'
               : m==='nodeflate' ? 'المتصفح ده قديم شوية لقراءة الـdocx — حوّلها .txt أو انسخ الوصف.'
               : m==='empty' ? 'الملف فاضي أو مش مقروء.'
               : m==='type' ? 'الامتداد ده مش مدعوم — استخدم .docx أو .txt.'
@@ -1459,4 +1475,4 @@ if ('serviceWorker' in navigator) {
 
 </script>
 </body>
-          </html>
+  </html>

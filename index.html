@@ -1195,6 +1195,80 @@ var SIZE_FAMILIES = [
   { id: "wide", name: "مقاسات عرضية", note: "بانرات وصور غلاف عريضة", shapes: ["banner"] }
 ];
 
+/* وقت اليوم — بيعدّل الإضاءة والظل والألوان جوه البرومبت، مش سطر زيادة */
+var TODS = [
+  { id:'auto',  name:'تلقائي',  light:'', color:'', shadow:'' },
+  { id:'day',   name:'نهاري',   light:'شمس عالية في السما وظلال قصيرة واضحة',
+    color:'ألوان مشبعة وسماء صافية زرقا', shadow:'ظل قصير تحت العناصر، تباين حاد' },
+  { id:'night', name:'ليلي',    light:'قمر ونجوم وإضاءة صناعية خفيفة',
+    color:'أزرق داكن وأسود، ولمعات باردة', shadow:'ظلال طويلة حادة ومساحات ضلمة كبيرة' },
+  { id:'sunset',name:'غروب',    light:'شمس مايلة على الأفق وهالة دافية حوالين الحدود',
+    color:'برتقالي وأحمر وذهبي دافي', shadow:'ظلال طويلة ناعمة متدرجة' },
+  { id:'dawn',  name:'ضحى',     light:'ضوء بارد وردي خفيف مع شبورة',
+    color:'وردي فاتح وأزرق باهت، تباين منخفض', shadow:'ظل ناعم جداً شبه ملامحه ضايعة' },
+  { id:'fajr',  name:'فجر',     light:'ضوء أزرق رمادي قبل الشروق وشبورة خفيفة',
+    color:'أزرق رمادي وسما باهتة', shadow:'ظل طويل باهت منخفض التباين' },
+  { id:'asr',   name:'عصر',     light:'شمس منخفضة دافية وظل طويل على الأرض',
+    color:'ذهبي دافي وأخضر مطفأ', shadow:'ظل طويل واضح على الأرض' },
+  { id:'over',  name:'غائم / ممطر', light:'سما مغيّمة وضوء منتشر ناعم، وقطر مطر خفيف',
+    color:'رمادي وأخضر مطفأ وألوان مهدّية', shadow:'ظل ضعيف منتشر مفيش ظل حاد' },
+  { id:'nosun', name:'بلا شمس', light:'نور منتشر من غير مصدر واضح ولا شمس',
+    color:'ألوان محايدة هادية', shadow:'مفيش ظل حاد، تدرج ناعم بس' }
+];
+var TOD_BY_NAME = {};
+TODS.forEach(function(t){ TOD_BY_NAME[t.name]=t; });
+
+/* الوقت المناسب لكل نوع لو المستخدم ساب «تلقائي» */
+var TOD_AUTO = {
+  horror:'ليلي', romance:'غروب', comedy:'نهاري', kids:'نهاري', drama:'عصر',
+  crime:'ليلي', thriller:'ليلي', mystery:'ليلي', psychological:'ليلي',
+  scifi:'ليلي', cyberpunk:'ليلي', dystopia:'غائم / ممطر', fantasy:'غروب',
+  mythic:'ضحى', histfantasy:'عصر', historical:'عصر', romhist:'غروب',
+  epic:'غروب', war:'غائم / ممطر', spy:'ليلي', techno:'ليلي', medical:'نهاري',
+  sports:'نهاري', social:'عصر', realistic:'نهاري', classic:'عصر', memoir:'عصر',
+  rural:'ضحى', religious:'فجر', philosophical:'ضحى', stream:'بلا شمس',
+  experimental:'بلا شمس', novella:'بلا شمس', epistolary:'عصر', legal:'نهاري',
+  political:'نهاري', paranormal:'ليلي', steampunk:'غائم / ممطر', adventure:'نهاري', ya:'نهاري'
+};
+
+/* اسم وقت اليوم الفعلي لقالب معيّن */
+function todName(tpl,v){
+  var chosen=v&&v.tod?v.tod:'تلقائي';
+  if(chosen&&chosen!=='تلقائي') return chosen;
+  var kid=(v&&v.kind)||(tpl&&tpl.kind)||'';
+  if(TOD_AUTO[kid]) return TOD_AUTO[kid];
+  var cat=tpl&&tpl.cat?tpl.cat:'';
+  var hit=DATA.kinds.filter(function(k){ return k.name===cat; })[0];
+  if(hit&&TOD_AUTO[hit.id]) return TOD_AUTO[hit.id];
+  return 'نهاري';
+}
+function todVal(tpl,v,key){
+  var t=TOD_BY_NAME[todName(tpl,v)]||TOD_BY_NAME['نهاري'];
+  if(key==='name') return t.name;
+  return t[key]||'';
+}
+
+/* ضيف خانة «وقت اليوم» لكل القوالب، واربطها بسطور الإضاءة واللون */
+(function(){
+  var names=TODS.map(function(t){ return t.name; });
+  var field={ id:'tod', type:'chips', label:'وقت اليوم', options:names, def:'تلقائي' };
+  if(!DATA.libFields.some(function(f){ return f.id==='tod'; })) DATA.libFields.push(field);
+  DATA.libLines.forEach(function(l){
+    if(l.a.indexOf('الإضاءة: {{k.light}}')===0) l.a='الإضاءة: {{k.light}} — ووقت اليوم {{tod.name}}: {{tod.light}}، {{tod.shadow}}.';
+    if(l.e&&l.e.indexOf('Lighting: {{k.light}}')===0) l.e='Lighting: {{k.light}} — time of day {{tod.name}}: {{tod.light}}, {{tod.shadow}}.';
+    if(l.a.indexOf('اللون: {{f.color}}')===0) l.a='اللون: {{f.color}}، ومع وقت اليوم: {{tod.color}}.';
+    if(l.e&&l.e.indexOf('Colour: {{f.color}}')===0) l.e='Colour: {{f.color}}, with the time of day: {{tod.color}}.';
+  });
+  DATA.templates.forEach(function(t){
+    if(!t.fields.some(function(f){ return f.id==='tod'; })) t.fields.push({ id:'tod', type:'chips', label:'وقت اليوم', options:names, def:'تلقائي' });
+    var already=t.lines.some(function(l){ return l.a.indexOf('وقت اليوم')>=0; });
+    if(!already){
+      t.lines.splice(1,0,{ a:'وقت اليوم {{tod.name}}: {{tod.light}}، {{tod.shadow}}، والألوان {{tod.color}}.',
+        e:'Time of day {{tod.name}}: {{tod.light}}, {{tod.shadow}}, colours {{tod.color}}.' });
+    }
+  });
+})();
+
 </script>
 <script src="./covers.js"></script>
 <script>
@@ -1297,6 +1371,7 @@ function fill(line,lang,tpl,v){
     else if(root==='c'){ if(key==='name') val=novel?(c?c.name:''):(v.char||''); else if(key==='role') val=(novel&&c)?c.role:''; else val=canonText(v,key,lang); }
     else if(root==='s') val=lang==='a'?(shape[key]||''):((shape.e&&shape.e[key]!==undefined)?shape.e[key]:(shape[key]||''));
     else if(root==='k') val=lang==='a'?(kind[key]||''):((kind.e&&kind.e[key]!==undefined)?kind.e[key]:(kind[key]||''));
+    else if(root==='tod') val=todVal(tpl,v,key);
     else if(root==='f') val=(v[key]==null)?'':String(v[key]);
     if(val==null) val='';
     if(String(val).trim()==='') empty=true;

@@ -218,6 +218,42 @@ body { background: #07080a; }
 .mfc-pubsummary div { display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid rgba(216,178,92,.12); padding-bottom: 6px; }
 .mfc-pubsummary span { font-size: 11px; color: #b9985a; min-width: 58px; }
 .mfc-pubsummary strong { font-size: 12.5px; color: #f0e6d2; font-weight: 500; line-height: 1.8; }
+.mfc-navwrap { margin: 12px 0 18px; }
+.mfc-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.mfc-navlink { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(216,178,92,.28); color: #e8d9b4;
+  text-decoration: none; font-size: 12.5px; background: #0b0d10; }
+.mfc-navlink.is-on { background: linear-gradient(180deg, #f2dba2, #c99b3f); color: #14100a; border-color: #e8cd8b; font-weight: 700; }
+.mfc-hero { margin: 10px 0 6px; }
+.mfc-hero h1 { font-size: 22px; color: #f5e3b4; margin: 0 0 6px; }
+.mfc-hero p { color: #a2988a; font-size: 12.5px; line-height: 1.9; margin: 0; }
+.mfc-fam { margin: 18px 0; }
+.mfc-fam-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 10px; }
+.mfc-fam-head h2 { font-size: 15px; color: #f5e3b4; margin: 0; }
+.mfc-fam-head span { font-size: 11.5px; color: #8d8577; }
+.mfc-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.mfc-shape { display: block; padding: 12px; border: 1px solid rgba(216,178,92,.2); border-radius: 12px;
+  background: #0b0d10; text-decoration: none; }
+.mfc-shape:hover { border-color: #e8cd8b; }
+.mfc-shape-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.mfc-shape-name { color: #f5e3b4; font-size: 13.5px; font-weight: 700; }
+.mfc-shape-ratio { color: #b9985a; font-size: 10.5px; }
+.mfc-shape p { margin: 6px 0 8px; font-size: 11.5px; color: #a2988a; line-height: 1.8; }
+.mfc-shape-count { font-size: 10.5px; color: #8d8577; border: 1px solid rgba(216,178,92,.2); border-radius: 999px; padding: 3px 8px; }
+.mfc-gpanel { margin: 12px 0 18px; }
+.mfc-grow { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
+.mfc-grow-label { font-size: 11px; color: #b9985a; min-width: 44px; padding-top: 6px; }
+.mfc-gchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mfc-search-sm { margin-bottom: 10px; }
+.mfc-sizes { display: flex; flex-direction: column; gap: 8px; }
+.mfc-sizerow { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border: 1px solid rgba(216,178,92,.18);
+  border-radius: 10px; background: #0b0d10; text-decoration: none; }
+.mfc-sizerow strong { color: #f5e3b4; font-size: 13px; min-width: 110px; }
+.mfc-sizerow span { color: #e8d9b4; font-size: 12.5px; }
+.mfc-sizerow em { margin-inline-start: auto; color: #8d8577; font-size: 11px; font-style: normal; }
+.mfc-genrelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.mfc-genreitem { padding: 10px 12px; border: 1px solid rgba(216,178,92,.18); border-radius: 10px; background: #0b0d10; text-decoration: none; }
+.mfc-genreitem strong { display: block; color: #f5e3b4; font-size: 12.5px; margin-bottom: 4px; }
+.mfc-genreitem span { color: #a2988a; font-size: 11px; line-height: 1.7; }
 .mfc-pubcard { padding: 14px; }
 .mfc-pubcard h3 { margin: 6px 0 2px; font-size: 15px; color: #f5e3b4; }
 .mfc-pubcard p { margin: 6px 0 0; font-size: 12px; color: #a2988a; line-height: 1.8; }
@@ -1135,6 +1171,30 @@ var GENRES = [
 ];
 
 DATA.kinds = GENRES;
+/* أشكال زيادة: غلاف خلفي، ظهر الغلاف، إعلان رواية */
+var EXTRA_SHAPES = [
+  { id: "back", name: "غلاف خلفي", ratio: "٢:٣ رأسي", place: "وسط الكادر",
+    block: "تكوين هادي واسع، فراغ كبير في الوسط للنص، وعنصر رمزي صغير في زاوية واحدة",
+    empty: "فراغ واسع في وسط الكادر للنص", neg: "أي كتابة غير العنوان وسطرين الوصف",
+    e: { name: "back cover", ratio: "2:3 portrait", block: "quiet wide composition, a large empty area in the middle for text, one small symbolic element in a corner", place: "centre", empty: "a wide empty area in the middle for text", neg: "any text beyond the title and two lines of description" } },
+  { id: "spine", name: "ظهر الغلاف", ratio: "١:٨ شريط طولي", place: "أعلى الشريط",
+    block: "شريط رأسي ضيق جداً، العنوان مكتوب رأسياً، وعنصر واحد صغير في الأعلى",
+    empty: "فراغ رأسي على طول الشريط", neg: "أي عنصر عريض أو تكوين أفقي",
+    e: { name: "book spine", ratio: "1:8 narrow vertical strip", block: "a very narrow vertical strip, title running vertically, one small element at the top", place: "top of the strip", empty: "vertical space along the strip", neg: "any wide element or horizontal composition" } },
+  { id: "ad", name: "إعلان رواية", ratio: "٤:٥", place: "التلت العلوي",
+    block: "تكوين إعلاني جذاب، العنصر الأساسي في النص، ومساحة قوية للعنوان والسطر تحته",
+    empty: "مساحة قوية للعنوان والسطر", neg: "أي كتابة غير العنوان والسطر واسم المؤلف",
+    e: { name: "novel promo", ratio: "4:5", block: "attractive promo composition, main subject centred, strong space for the title and tagline", place: "top third", empty: "strong space for title and tagline", neg: "any text beyond the title, tagline and author name" } }
+];
+DATA.shapes = DATA.shapes.concat(EXTRA_SHAPES);
+
+/* مجموعات المقاسات */
+var SIZE_FAMILIES = [
+  { id: "tall", name: "مقاسات طولية", note: "أغلفة الكتب والروايات — الأكثر استخدامًا", shapes: ["novel916","short","poster","back","spine"] },
+  { id: "square", name: "مقاسات مربعة", note: "مناسبة للسوشيال والبوستات", shapes: ["square","ad"] },
+  { id: "wide", name: "مقاسات عرضية", note: "بانرات وصور غلاف عريضة", shapes: ["banner"] }
+];
+
 </script>
 <script src="./covers.js"></script>
 <script>
@@ -1716,9 +1776,7 @@ if ('serviceWorker' in navigator) {
     }
     baseRender();
   };
-  head=function(){
-    return baseHead().replace('</header>','<a class="mfc-gold mfc-addlink" href="#/add">+ أضف روايتك</a></header>');
-  };
+  head=function(){ return baseHead(); };
   libView=function(){
     var h=baseLib();
     if(published&&published.length){
@@ -1807,6 +1865,185 @@ if ('serviceWorker' in navigator) {
   render();
 
   if(typeof window!=='undefined'){ window.__hamdyTest={analyze:analyze, readFile:readFile, pubPrompt:pubPrompt, pubMessage:pubMessage, pub:pub, state:state}; }
+})();
+
+/* تنظيم الصفحة: منيو + صفحة لكل شكل + مجموعات المقاسات + الأنواع */
+(function(){
+  var SHAPE_PAGES = [
+    { id:'novel916', name:'غلاف رواية', note:'الغلاف الأساسي لأي رواية' },
+    { id:'back',     name:'غلاف خلفي', note:'الوش التاني للكتاب: نص ووصف' },
+    { id:'spine',    name:'ظهر الغلاف', note:'شريط الكتاب الضيق' },
+    { id:'banner',   name:'بانر', note:'صورة عريضة للسوشيال والمتجر' },
+    { id:'poster',   name:'بوستر فيلم', note:'بوستر رأسي بستايل سينمائي' },
+    { id:'short',    name:'غلاف قصة قصيرة', note:'غلاف هادي لقصة واحدة' },
+    { id:'ad',       name:'إعلان رواية', note:'بوست إعلاني جاهز للنشر' },
+    { id:'square',   name:'غلاف مربع', note:'غلاف ١:١ للسوشيال' },
+    { id:'character',name:'شخصية', note:'وصف البطل بنفس الكلمات كل مرة', tpl:'character' },
+    { id:'scene',    name:'مشهد أنمي', note:'من سطر في الفصل لمشهد كامل', tpl:'scene' }
+  ];
+  var uiG = { genre: 'رومانسي', q: '' };
+
+  function shapeById(id){ return DATA.shapes.filter(function(s){ return s.id===id; })[0] || null; }
+  function libFor(shapeId){ return TEMPLATES.filter(function(t){ return t.group==='lib' && t.shape===shapeId; }); }
+  function tplFor(shapeId, genre){ return TEMPLATES.filter(function(t){ return t.group==='lib' && t.shape===shapeId && t.cat===genre; })[0] || null; }
+  function groupsOf(){
+    var g={}, order=[];
+    DATA.kinds.forEach(function(k){ var n=k.group||'أنواع'; if(!g[n]){ g[n]=[]; order.push(n); } g[n].push(k); });
+    return {g:g, order:order};
+  }
+
+  function nav(){
+    var h=location.hash||'';
+    function on(pre){ return h.indexOf(pre)===0?' is-on':''; }
+    return '<nav class="mfc-nav">'
+      +'<a href="#/" class="mfc-navlink'+(h===''||h==='#/'?' is-on':'')+'">أشكال</a>'
+      +'<a href="#/sizes" class="mfc-navlink'+on('#/sizes')+'">مقاسات</a>'
+      +'<a href="#/genres" class="mfc-navlink'+on('#/genres')+'">أنواع</a>'
+      +'<a href="#/add" class="mfc-navlink'+on('#/add')+'">+ أضف روايتك</a>'
+      +'</nav>';
+  }
+
+  function shapeCard(sp){
+    var n = sp.tpl ? TEMPLATES.filter(function(t){ return t.id===sp.tpl; }).length : libFor(sp.id).length;
+    var sh = shapeById(sp.id);
+    return '<a class="mfc-shape" href="#/s/'+sp.id+'"><div class="mfc-shape-top"><span class="mfc-shape-name">'+esc(sp.name)+'</span>'
+      +(sh?'<span class="mfc-shape-ratio">'+esc(sh.ratio)+'</span>':'')
+      +'</div><p>'+esc(sp.note)+'</p>'
+      +'<span class="mfc-shape-count">'+(n>1? n+' قالب' : n+' قالب')+'</span></a>';
+  }
+
+  function homeView(){
+    var fam=SIZE_FAMILIES.map(function(f){
+      var cards=f.shapes.map(function(sid){ var sp=SHAPE_PAGES.filter(function(x){return x.id===sid;})[0]; return sp?shapeCard(sp):''; }).join('');
+      return '<section class="mfc-fam"><div class="mfc-fam-head"><h2>'+esc(f.name)+'</h2><span>'+esc(f.note)+'</span></div>'
+        +'<div class="mfc-shapes">'+cards+'</div></section>';
+    }).join('');
+    var others=SHAPE_PAGES.filter(function(sp){ return sp.id==='character'||sp.id==='scene'; }).map(shapeCard).join('');
+    return '<div class="mfc-hero"><h1>اختار الشكل اللي عايزه</h1>'
+      +'<p>كل شكل له صفحته: مقاسه، وقوالبه مقسّمة على أنواع الروايات. دوسة واحدة وتوصل.</p></div>'
+      +'<div class="mfc-navwrap">'+nav()+'</div>'
+      +fam
+      +'<section class="mfc-fam"><div class="mfc-fam-head"><h2>مشاهد وشخصيات</h2><span>من نص الرواية نفسه</span></div><div class="mfc-shapes">'+others+'</div></section>';
+  }
+
+  function genreFilter(){
+    var go=groupsOf(), h='';
+    h+='<div class="mfc-search mfc-search-sm"><input id="gq" value="'+esc(uiG.q)+'" placeholder="ابحث في الأنواع…" aria-label="بحث في الأنواع"></div>';
+    go.order.forEach(function(g){
+      var ks=go.g[g];
+      if(uiG.q.trim()){ var nd=uiG.q.trim(); ks=ks.filter(function(k){ return (k.name+' '+(k.desc||'')).indexOf(nd)>=0; }); }
+      if(!ks.length) return;
+      h+='<div class="mfc-grow"><span class="mfc-grow-label">'+esc(g)+'</span><div class="mfc-gchips">'
+        +ks.map(function(k){ return '<button class="mfc-chip mfc-chip-sm'+(uiG.genre===k.name?' is-on':'')+'" data-genre="'+esc(k.name)+'">'+esc(k.name)+'</button>'; }).join('')
+        +'</div></div>';
+    });
+    return h;
+  }
+
+  function card(t){
+    var on=state.favs.indexOf(t.id)>=0;
+    return '<article class="mfc-card"><button class="mfc-card-open" data-open="'+t.id+'">'
+      +'<div class="mfc-card-top"><span class="mfc-tag">'+esc(t.cat)+'</span></div>'
+      +'<h3>'+esc(t.name)+'</h3><span class="mfc-from">من مكتبة حمدي خالد</span><p>'+esc(t.desc)+'</p>'
+      +'<div class="mfc-card-meta"><span>'+t.fields.length+' خانات</span><span>'+esc(t.level)+'</span><span>'+esc(t.badge)+'</span></div>'
+      +'<span class="mfc-open-line">افتح القالب ←</span></button>'
+      +'<button class="mfc-fav'+(on?' is-on':'')+'" data-fav="'+t.id+'" aria-label="مفضلة">'+(on?'♥':'♡')+'</button></article>';
+  }
+
+  function shapePageView(id){
+    var sp=SHAPE_PAGES.filter(function(x){ return x.id===id; })[0];
+    if(!sp) return null;
+    var sh=shapeById(id);
+    var h='<a class="mfc-back" href="#/">→ كل الأشكال</a>';
+    h+='<header class="mfc-tpl-head"><span class="mfc-eyebrow">شكل</span><h1>'+esc(sp.name)+'</h1>'
+      +(sh?'<span class="mfc-from">المقاس: '+esc(sh.ratio)+'</span>':'<span class="mfc-from">'+esc(sp.note)+'</span>')
+      +'<p>'+esc(sp.note)+'</p></header>';
+    h+='<div class="mfc-navwrap">'+nav()+'</div>';
+    if(sp.tpl){
+      var t=TEMPLATES.filter(function(x){ return x.id===sp.tpl; })[0];
+      h+='<div class="mfc-grid">'+(t?card(t):'')+'</div>'
+        +'<p class="mfc-note">القالب ده بيشتغل على أي رواية من رواياتك، وبياخد تفاصيلها من النص.</p>';
+      return h;
+    }
+    var tpl=tplFor(id, uiG.genre) || libFor(id)[0];
+    h+='<section class="mfc-panel mfc-gpanel"><div class="mfc-panel-head"><h2>الأنواع</h2><span>'+DATA.kinds.length+' نوع</span></div>'
+      +genreFilter()+'</section>';
+    h+='<h2 class="mfc-section">قالب '+esc(uiG.genre)+' — '+esc(sp.name)+'</h2><div class="mfc-grid">'+(tpl?card(tpl):'<p class="mfc-empty">مفيش قالب للنوع ده في الشكل ده.</p>')+'</div>';
+    return h;
+  }
+
+  function sizesView(){
+    var h='<a class="mfc-back" href="#/">→ كل الأشكال</a><header class="mfc-tpl-head"><span class="mfc-eyebrow">مقاسات</span><h1>المقاسات</h1>'
+      +'<p>كل المقاسات اللي بتشتغل عليها المكتبة، مجموعة بالشكل اللي يفيدك.</p></header><div class="mfc-navwrap">'+nav()+'</div>';
+    SIZE_FAMILIES.forEach(function(f){
+      var rows=f.shapes.map(function(sid){
+        var sh=shapeById(sid), sp=SHAPE_PAGES.filter(function(x){return x.id===sid;})[0];
+        if(!sh||!sp) return '';
+        return '<a class="mfc-sizerow" href="#/s/'+sid+'"><strong>'+esc(sh.ratio)+'</strong><span>'+esc(sp.name)+'</span>'
+          +'<em>'+libFor(sid).length+' قالب</em></a>';
+      }).join('');
+      h+='<section class="mfc-fam"><div class="mfc-fam-head"><h2>'+esc(f.name)+'</h2><span>'+esc(f.note)+'</span></div><div class="mfc-sizes">'+rows+'</div></section>';
+    });
+    return h;
+  }
+
+  function genresView(){
+    var go=groupsOf();
+    var h='<a class="mfc-back" href="#/">→ كل الأشكال</a><header class="mfc-tpl-head"><span class="mfc-eyebrow">أنواع</span><h1>أنواع الروايات</h1>'
+      +'<p>'+DATA.kinds.length+' نوع، ولكل نوع وصف عالمه وألوانه وأسلوبه. دوس على النوع تشوف قوالبه في كل شكل.</p></header><div class="mfc-navwrap">'+nav()+'</div>';
+    go.order.forEach(function(g){
+      h+='<section class="mfc-fam"><div class="mfc-fam-head"><h2>'+esc(g)+'</h2><span>'+go.g[g].length+' نوع</span></div><div class="mfc-genrelist">'
+        +go.g[g].map(function(k){ return '<a class="mfc-genreitem" href="#/s/novel916"><strong>'+esc(k.name)+'</strong><span>'+esc(k.desc||'')+'</span></a>'; }).join('')
+        +'</div></section>';
+    });
+    return h;
+  }
+
+  /* تركيب على الصفحة */
+  var prevRender=render;
+  render=function(){
+    var h=location.hash||'';
+    if(h.indexOf('#/s/')===0){
+      var id=decodeURIComponent(h.slice(4));
+      var body=shapePageView(id);
+      if(body!==null){
+        document.getElementById('app').innerHTML=head()+orn()+body+'<footer class="mfc-foot">'+orn()+'<p>مكتبة حمدي خالد. كل الأوصاف متسحبة من نصوص رواياتي.</p></footer>';
+        return;
+      }
+    }
+    if(h==='#/sizes'||h==='#/genres'||h==='#/'||h===''){
+      var b=h==='#/sizes'?sizesView():(h==='#/genres'?genresView():homeView());
+      document.getElementById('app').innerHTML=head()+orn()+b+'<footer class="mfc-foot">'+orn()+'<p>مكتبة حمدي خالد. كل الأوصاف متسحبة من نصوص رواياتي.</p></footer>';
+      if(h==='#/'){ var q=document.getElementById('gq'); }
+      return;
+    }
+    prevRender();
+    if(h.indexOf('#/t/')===0){
+      var appEl=document.getElementById('app');
+      var back=appEl?appEl.querySelector('.mfc-back'):null;
+      if(back&&!appEl.querySelector('.mfc-nav')) back.insertAdjacentHTML('afterend','<div class="mfc-navwrap">'+nav()+'</div>');
+    }
+  };
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-genre]');
+    if(!t) return;
+    uiG.genre=t.getAttribute('data-genre');
+    render();
+    var gp=document.querySelector('.mfc-gpanel'); if(gp) gp.scrollIntoView({block:'start'});
+  });
+
+  document.addEventListener('input',function(e){
+    var el=e.target;
+    if(!el.id||el.id!=='gq') return;
+    uiG.q=el.value;
+    var pos=el.selectionStart;
+    render();
+    var q=document.getElementById('gq');
+    if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(err){} }
+  });
+
+  render();
 })();
 
 </script>

@@ -1,5 +1,5 @@
 /* مكتبة حمدي خالد للبرومبتات — service worker */
-const CACHE = 'hamdy-library-v6';
+const CACHE = 'hamdy-library-v7';
 const ASSETS = ['./', './index.html', './covers.js', './novels.json', './2-manifest.webmanifest', './3-icon-192-new.png', './4-icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {

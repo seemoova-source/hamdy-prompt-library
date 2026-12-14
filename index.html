@@ -1409,14 +1409,14 @@ if ('serviceWorker' in navigator) {
       render();
       var box=document.getElementById('mfc-pubbox'), ok=false;
       if(box){ try{ box.focus(); box.select(); ok=document.execCommand('copy'); }catch(err){ ok=false; } }
-      pub.msg=ok?'الرسالة اتنسخت، وافتح البوت والصقها.':'الرسالة تحت كاملة — اضغط Ctrl+C (أو ⌘+C) وبعدين افتح البوت والصقها.';
+      pub.msg=ok?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'دوس «انسخ الطلب» الأول، وبعدين افتح البوت والصقه.';
       var m=document.querySelector('.mfc-msg'); if(m) m.textContent=pub.msg; else render();
       return;
     }
     if(t.hasAttribute('data-pubcopy')){
       var b=document.getElementById('mfc-pubbox'), ok2=false;
       if(b){ try{ b.focus(); b.select(); ok2=document.execCommand('copy'); }catch(err2){ ok2=false; } }
-      pub.msg=ok2?'اتنسخت تاني.':'النص محدد — اضغط Ctrl+C.';
+      pub.msg=ok2?'الطلب اتنسخ — افتح البوت والصقه وابعته.':'مقدرتش أنسخ هنا — حدد النص من لوحة «انسخ الطلب» بإيدك.';
       render(); return;
     }
   });
@@ -1475,4 +1475,4 @@ if ('serviceWorker' in navigator) {
 
 </script>
 </body>
-  </html>
+      </html>

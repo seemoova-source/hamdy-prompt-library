@@ -982,9 +982,20 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-clear')){ var d=defaultsFor(tpl); tpl.fields.forEach(function(f){ if(f.type==='text'||f.type==='area') d[f.id]=''; }); state.vals[tpl.id]=d; save(); ui.msg=''; render(); return; }
   if(t.hasAttribute('data-copy')){
     var text=compose(tpl,v,ui.lang);
-    var done=function(ok){ ui.msg=ok?'اتنسخ. جاهز تحطه في أي مولّد صور.':'النسخ اتقفل من المتصفح. حدّد النص وانسخه بإيدك.'; render(); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);}); }
-    else { try{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(true);}catch(err){ done(false);} }
+    var done=function(ok){ ui.msg=ok?'اتنسخ. جاهز تحطه في أي مولّد صور.':'مقدرتش أنسخ تلقائيًا — النص تحت، حدده وانسخه بإيدك.'; render(); };
+    var fallback=function(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=text;
+        ta.style.position='fixed'; ta.style.opacity='0'; ta.style.top='0';
+        document.body.appendChild(ta); ta.select();
+        var ok=document.execCommand('copy'); ta.remove(); done(ok);
+      }catch(e2){ done(false); }
+    };
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){fallback();});
+      } else { fallback(); }
+    }catch(e1){ fallback(); }
     return;
   }
   if(t.hasAttribute('data-dl')){

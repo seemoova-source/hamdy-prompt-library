@@ -1,5 +1,5 @@
 /* مكتبة حمدي خالد للبرومبتات — service worker */
-const CACHE = 'hamdy-library-v9';
+const CACHE = 'hamdy-library-v10';
 const ASSETS = ['./', './index.html', './covers.js', './novels7.js', './novels.json', './2-manifest.webmanifest', './3-icon-192-new.png', './4-icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {
@@ -23,6 +23,8 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // مساحة الأصول بس — الصور المولّدة والسيرفرات التانية ما تتخزنش هنا
+  if (req.url.indexOf('http') === 0 && new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(function (res) {

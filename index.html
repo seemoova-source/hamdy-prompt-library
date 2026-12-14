@@ -263,6 +263,16 @@ body { background: #07080a; }
 .mfc-n7count { margin: 0 0 4px; font-size: 10.5px; color: #b9985a; min-height: 14px; }
 .mfc-cover.noimg span { padding: 16px 4px; font-size: 10.5px; line-height: 1.35; }
 .mfc-coverquote { display: block; font-size: 10.5px; color: #b9985a; line-height: 1.7; margin-top: 4px; }
+.mfc-genbox { margin: 14px 0 4px; padding: 12px; border: 1px solid rgba(216,178,92,.35); border-radius: 14px; background: #0b0d10; }
+.mfc-genload { margin: 0 0 8px; font-size: 13px; color: #f5e3b4; }
+.mfc-genimg { display: block; width: 100%; max-width: 420px; margin: 0 auto 10px; border-radius: 10px; border: 1px solid rgba(216,178,92,.25); }
+.mfc-genbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.mfc-minegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.mfc-minecard { padding: 10px; border: 1px solid rgba(216,178,92,.2); border-radius: 12px; background: #0b0d10; }
+.mfc-minecard img { width: 100%; border-radius: 8px; display: block; margin-bottom: 8px; }
+.mfc-minecard strong { display: block; color: #f5e3b4; font-size: 12.5px; }
+.mfc-minecard span { display: block; color: #a2988a; font-size: 11px; }
+.mfc-minedate { color: #8d8577 !important; font-size: 10.5px !important; margin-top: 2px; }
 
 </style>
 </head>
@@ -2001,6 +2011,7 @@ if ('serviceWorker' in navigator) {
       +'<a href="#/" class="mfc-navlink'+(h===''||h==='#/'?' is-on':'')+'">أشكال</a>'
       +'<a href="#/sizes" class="mfc-navlink'+on('#/sizes')+'">مقاسات</a>'
       +'<a href="#/genres" class="mfc-navlink'+on('#/genres')+'">أنواع</a>'
+      +'<a href="#/mine" class="mfc-navlink'+on('#/mine')+'">صوري</a>'
       +'<a href="#/add" class="mfc-navlink'+on('#/add')+'">+ أضف روايتك</a>'
       +'</nav>';
   }
@@ -2146,6 +2157,232 @@ if ('serviceWorker' in navigator) {
   });
 
   render();
+})();
+
+/* إنشاء الصور مجانًا (من غير حساب ولا مفتاح) + الحفظ على الجهاز والمشاركة وصفحة «صوري» */
+var GEN = { busy:false, url:'', blob:null, tplId:'', tplName:'', title:'', prompt:'', w:0, h:0, msg:'', saved:false };
+
+function genSize(tpl,v){
+  var f=String(v.format||'')+' '+String(v.size||'');
+  if(/1:1|مربع/.test(f)) return [1024,1024];
+  if(/9:16|ريلز/.test(f)) return [768,1344];
+  if(/2:3|رأسي/.test(f)) return [832,1248];
+  if(/أفقي|16:9|عرضي/.test(f)) return [1344,768];
+  var m={novel916:[832,1248],back:[832,1248],poster:[832,1248],short:[768,1152],spine:[320,1600],banner:[1344,768],square:[1024,1024],ad:[1024,1280],char:[896,1152],scene:[1344,768]};
+  return m[tpl.shape||'']||[832,1248];
+}
+function genUrlFor(prompt,w,h,seed){
+  return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(String(prompt||'').slice(0,900))
+    +'?model=sana&width='+w+'&height='+h+'&nologo=true&seed='+seed;
+}
+function genFetch(url, tries){
+  return fetch(url, {mode:'cors'}).then(function(r){
+    if(r.ok) return r.blob();
+    return r.text().then(function(txt){
+      var wait=45;
+      try{ var j=JSON.parse(txt); var m=/after (\d+)s/.exec(String((j.error&&j.error.message)||'')); if(m) wait=parseInt(m[1],10)+2; }catch(e){}
+      if(tries<=0) throw new Error('rate');
+      GEN.msg='الخدمة المجانية بتسمح بصورة كل ٤٥ ثانية تقريبًا — هستنى '+wait+' ثانية وأجرّب تاني لوحدي.';
+      genPaint();
+      return new Promise(function(res){ setTimeout(res, wait*1000); })
+        .then(function(){ return genFetch(genUrlFor(GEN.prompt,GEN.w,GEN.h,Math.floor(Math.random()*1000000)), tries-1); });
+    });
+  });
+}
+function genPaint(){
+  var box=document.getElementById('mfc-gen'); if(!box) return;
+  var h='';
+  if(GEN.busy){
+    h='<div class="mfc-genbox"><p class="mfc-genload">الصورة بتتولّد… عادةً من ٥ لـ٣٠ ثانية.</p>'
+     +'<p class="mfc-hint">'+esc(GEN.msg||'بتتولّد من نفس البرومبت اللي قدامك (بالإنجليزي عشان المولّد يفهمه أحسن) — مجانًا، من غير حساب ولا رصيد.')+'</p></div>';
+  } else if(GEN.url){
+    h='<div class="mfc-genbox"><img class="mfc-genimg" src="'+GEN.url+'" alt="صورة مولّدة من مكتبة حمدي خالد">'
+     +'<div class="mfc-genbtns">'
+     +'<button class="mfc-gold" data-gsave="1">حفظ على الجهاز</button>'
+     +'<button class="mfc-btn" data-gshare="1">مشاركة</button>'
+     +'<button class="mfc-btn" data-gkeep="1">'+(GEN.saved?'✓ محفوظة في صوري':'حفظ على الموقع')+'</button>'
+     +'<button class="mfc-btn" data-gen="1">صورة تانية</button>'
+     +'</div>'
+     +(GEN.msg?'<p class="mfc-hint">'+esc(GEN.msg)+'</p>':'')
+     +'<p class="mfc-hint">الصورة دي مولّدة مجانًا عن طريق خدمة Pollinations.</p></div>';
+  } else if(GEN.msg){
+    h='<div class="mfc-genbox"><p class="mfc-hint">'+esc(GEN.msg)+'</p>'
+     +'<div class="mfc-genbtns"><button class="mfc-btn" data-gen="1">جرّب تاني</button></div></div>';
+  }
+  box.innerHTML=h;
+}
+function genStart(tpl,v){
+  if(GEN.busy) return;
+  GEN.busy=true; GEN.url=''; GEN.blob=null; GEN.msg=''; GEN.saved=false;
+  GEN.tplId=tpl.id; GEN.tplName=tpl.name; GEN.title=(v.title||v.novel||'');
+  GEN.prompt=compose(tpl,v,'e');
+  var sz=genSize(tpl,v); GEN.w=sz[0]; GEN.h=sz[1];
+  genPaint();
+  genFetch(genUrlFor(GEN.prompt,GEN.w,GEN.h,Math.floor(Math.random()*1000000)),1).then(function(b){
+    GEN.blob=b; GEN.url=URL.createObjectURL(b); GEN.busy=false; GEN.msg=''; genPaint();
+    var el=document.getElementById('mfc-gen'); if(el) el.scrollIntoView({block:'center'});
+  }).catch(function(){
+    GEN.busy=false;
+    GEN.msg='الخدمة المجانية مش مدّية صورة دلوقتي. جرّب تاني بعد دقيقة، أو انسخ البرومبت وشغّله في أي مولّد صور.';
+    genPaint();
+  });
+}
+function genFileName(ext){
+  var base='حمدي-خالد-'+(GEN.tplId||'صورة');
+  return base+'.'+(ext||'jpg');
+}
+function genDownload(){
+  if(!GEN.url) return;
+  try{
+    var a=document.createElement('a'); a.href=GEN.url; a.download=genFileName('jpg');
+    document.body.appendChild(a); a.click(); a.remove();
+    GEN.msg='اتنزلت على جهازك.'; genPaint();
+  }catch(e){ GEN.msg='التنزيل مقفول هنا — دوس على الصورة بزرار الماوس واختار «حفظ الصورة باسم».'; genPaint(); }
+}
+function genShare(){
+  if(!GEN.blob) return;
+  var file=null;
+  try{ file=new File([GEN.blob], genFileName('jpg'), {type:GEN.blob.type||'image/jpeg'}); }catch(e){ file=null; }
+  if(navigator.canShare && file && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:'صورة من مكتبة حمدي خالد'}).catch(function(){});
+    return;
+  }
+  if(navigator.share){
+    navigator.share({title:'صورة من مكتبة حمدي خالد', text:GEN.title||'صورة من مكتبة حمدي خالد'}).catch(function(){});
+    return;
+  }
+  GEN.msg='المشاركة مش متاحة في المتصفح ده — الصورة هتتنزل على جهازك، وتبعتها من المعرض أو واتساب.';
+  genPaint(); genDownload();
+}
+
+/* ---- حفظ في المتصفح (IndexedDB) ---- */
+function idbOpen(){
+  return new Promise(function(res,rej){
+    if(!window.indexedDB){ rej(new Error('no-idb')); return; }
+    var r=indexedDB.open('hamdy-library',1);
+    r.onupgradeneeded=function(){ if(!r.result.objectStoreNames.contains('images')) r.result.createObjectStore('images',{keyPath:'id'}); };
+    r.onsuccess=function(){ res(r.result); };
+    r.onerror=function(){ rej(r.error); };
+  });
+}
+function idbPut(rec){
+  return idbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var t=db.transaction('images','readwrite'); t.objectStore('images').put(rec);
+      t.oncomplete=function(){ res(true); }; t.onerror=function(){ rej(t.error); };
+    });
+  });
+}
+function idbAll(){
+  return idbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var t=db.transaction('images','readonly'); var q=t.objectStore('images').getAll();
+      q.onsuccess=function(){ res(q.result||[]); }; q.onerror=function(){ rej(q.error); };
+    });
+  });
+}
+function idbDel(id){
+  return idbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var t=db.transaction('images','readwrite'); t.objectStore('images').delete(id);
+      t.oncomplete=function(){ res(true); }; t.onerror=function(){ rej(t.error); };
+    });
+  });
+}
+function genKeep(){
+  if(!GEN.blob) return;
+  var rec={ id:'img-'+Date.now()+'-'+Math.floor(Math.random()*1000), ts:Date.now(), tplId:GEN.tplId, tplName:GEN.tplName,
+            title:GEN.title||'', prompt:GEN.prompt||'', w:GEN.w, h:GEN.h, blob:GEN.blob };
+  idbPut(rec).then(function(){
+    GEN.saved=true; GEN.msg='اتحفظت في «صوري» — هتلاقيها لما ترجع، وحتى من غير نت.';
+    genPaint();
+  }).catch(function(){
+    GEN.msg='المتصفح مش راضي يحفظ هنا (ممكن يكون في وضع التصفح المتخفي). نزّلها على جهازك.';
+    genPaint();
+  });
+}
+
+/* ---- صفحة «صوري» ---- */
+function mineView(){
+  var h='<a class="mfc-back" href="#/">→ المكتبة</a><header class="mfc-tpl-head"><span class="mfc-eyebrow">صوري</span><h1>صوري</h1>'
+   +'<span class="mfc-from">من مكتبة حمدي خالد</span><p>كل صورة عملتها وحفظتها هنا. بتفضل محفوظة على جهازك، وتفتح حتى من غير نت.</p></header>';
+  h+='<div id="mfc-mine"><p class="mfc-hint">بجيب صورك…</p></div>';
+  return h;
+}
+function minePaint(items){
+  var box=document.getElementById('mfc-mine'); if(!box) return;
+  if(!items.length){ box.innerHTML='<p class="mfc-empty">لسه مفيش صور محفوظة. افتح أي قالب، دوس «إنشاء الصورة»، وبعدها «حفظ على الموقع».</p>'; return; }
+  items=items.sort(function(a,b){ return b.ts-a.ts; });
+  box.innerHTML='<div class="mfc-minegrid">'+items.map(function(it){
+    var u=URL.createObjectURL(it.blob);
+    return '<div class="mfc-minecard"><img src="'+u+'" alt="صورة محفوظة">'
+      +'<strong>'+esc(it.tplName||'صورة')+'</strong>'
+      +'<span>'+esc(it.title||'')+'</span>'
+      +'<span class="mfc-minedate">'+new Date(it.ts).toLocaleDateString('ar-EG')+'</span>'
+      +'<div class="mfc-genbtns"><button class="mfc-gold" data-msave="'+esc(it.id)+'">حفظ على الجهاز</button>'
+      +'<button class="mfc-btn" data-mshare="'+esc(it.id)+'">مشاركة</button>'
+      +'<button class="mfc-btn" data-mdel="'+esc(it.id)+'">حذف</button></div></div>';
+  }).join('')+'</div>';
+}
+function mineLoad(){ idbAll().then(minePaint).catch(function(){ var b=document.getElementById('mfc-mine'); if(b) b.innerHTML='<p class="mfc-empty">المتصفح مش بيسمح بالتخزين هنا.</p>'; }); }
+
+var MINE_CACHE={};
+function mineFind(id){ return MINE_CACHE[id]||null; }
+function mineShare(id){
+  var it=mineFind(id); if(!it) return;
+  var file=null;
+  try{ file=new File([it.blob], 'حمدي-خالد-'+it.tplId+'.jpg', {type:it.blob.type||'image/jpeg'}); }catch(e){}
+  if(navigator.canShare && file && navigator.canShare({files:[file]})){ navigator.share({files:[file]}).catch(function(){}); return; }
+  if(navigator.share){ navigator.share({title:it.tplName||'صورة من مكتبة حمدي خالد'}).catch(function(){}); return; }
+  mineDownload(id);
+}
+function mineDownload(id){
+  var it=mineFind(id); if(!it) return;
+  var u=URL.createObjectURL(it.blob);
+  var a=document.createElement('a'); a.href=u; a.download='حمدي-خالد-'+(it.tplId||'صورة')+'.jpg';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---- تركيب: زر الإنشاء + لينك «صوري» + الراوت ---- */
+(function(){
+  var _tplView=tplView;
+  tplView=function(tpl){
+    var h=_tplView(tpl);
+    h=h.replace('data-copy="1">انسخ البرومبت</button>', 'data-copy="1">انسخ البرومبت</button><button class="mfc-gold" data-gen="1">إنشاء الصورة</button>');
+    h=h.replace('<p class="mfc-note">', '<div id="mfc-gen"></div><p class="mfc-note">');
+    return h;
+  };
+  var _render=render;
+  render=function(){
+    var hash=location.hash||'';
+    if(hash==='#/mine'){
+      document.getElementById('app').innerHTML=head()+orn()+mineView()+'<footer class="mfc-foot">'+orn()+'<p>مكتبة حمدي خالد — صورك محفوظة على جهازك.</p></footer>';
+      mineLoad();
+      return;
+    }
+    _render();
+    if(GEN.url && hash.indexOf('#/t/')===0) genPaint();
+  };
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-gen],[data-gsave],[data-gshare],[data-gkeep],[data-msave],[data-mshare],[data-mdel]');
+    if(!t) return;
+    if(t.hasAttribute('data-gen')){ var tpl=currentTpl(); if(!tpl) return; genStart(tpl, state.vals[tpl.id]||defaultsFor(tpl)); return; }
+    if(t.hasAttribute('data-gsave')){ genDownload(); return; }
+    if(t.hasAttribute('data-gshare')){ genShare(); return; }
+    if(t.hasAttribute('data-gkeep')){ genKeep(); return; }
+    if(t.hasAttribute('data-msave')){ mineDownload(t.getAttribute('data-msave')); return; }
+    if(t.hasAttribute('data-mshare')){ mineShare(t.getAttribute('data-mshare')); return; }
+    if(t.hasAttribute('data-mdel')){
+      var id=t.getAttribute('data-mdel');
+      idbDel(id).then(function(){ mineLoad(); }).catch(function(){});
+      return;
+    }
+  });
+  var _minePaint=minePaint;
+  minePaint=function(items){
+    MINE_CACHE={}; items.forEach(function(it){ MINE_CACHE[it.id]=it; });
+    _minePaint(items);
+  };
 })();
 
 </script>

@@ -2262,7 +2262,7 @@ function composeImage(blob,opts){
       var img=new Image(), u=URL.createObjectURL(blob);
       img.onload=function(){
         try{
-          var cut=Math.round(img.height*0.07);   /* بنقص آخر ٧٪: علامة الخدمة المجانية + هامش */
+          var cut=Math.round(img.height*0.09);   /* بنقص آخر ٧٪: علامة الخدمة المجانية + هامش */
           var W=img.width, H=img.height-cut;
           var c=document.createElement('canvas'); c.width=W; c.height=H;
           var g=c.getContext('2d');
@@ -2272,7 +2272,7 @@ function composeImage(blob,opts){
           tg.addColorStop(0,'rgba(6,6,8,.62)'); tg.addColorStop(1,'rgba(6,6,8,0)');
           g.fillStyle=tg; g.fillRect(0,0,W,H*0.22);
           var bg=g.createLinearGradient(0,H,0,H*0.84);
-          bg.addColorStop(0,'rgba(6,6,8,.66)'); bg.addColorStop(1,'rgba(6,6,8,0)');
+          bg.addColorStop(0,'rgba(6,6,8,.74)'); bg.addColorStop(1,'rgba(6,6,8,0)');
           g.fillStyle=bg; g.fillRect(0,H*0.84,W,H*0.16);
           drawCover(g,W,H,opts,ok);
           c.toBlob(function(b){ URL.revokeObjectURL(u); res(b||blob); },'image/jpeg',0.93);

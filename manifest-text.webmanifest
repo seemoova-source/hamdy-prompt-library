@@ -1,0 +1,21 @@
+{
+  "name": "أوامر الكتابة والتحليل — حمدي خالد",
+  "short_name": "أوامر الكتابة",
+  "description": "٥٢ أمرًا جاهزًا للكتابة والمراجعة الأدبية وتحليل النصوص والتخطيط والتسويق والبحث — تعمل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./text.html",
+  "start_url": "./text.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#07080a",
+  "theme_color": "#0b0c0e",
+  "categories": ["productivity", "education"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

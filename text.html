@@ -214,10 +214,11 @@ body { background: #07080a; }
 <body>
 <div class="mfc" id="app"></div><div class="plib-install" id="plibInstall" hidden>
   <button type="button" id="plibInstallBtn">⤓ ثبّت على شاشتك</button>
+  <button type="button" id="plibInstallX" aria-label="إخفاء" style="position:absolute;inset-inline-start:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(216,178,92,.5);background:#12100b;color:#e9d9b4;font:14px/1 system-ui;cursor:pointer;padding:0">×</button>
   <div class="plib-ios" id="plibIos" hidden></div>
 </div>
 <style id="plib-install-style">
-.plib-install{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;direction:rtl;max-width:calc(100% - 24px)}
+.plib-install{position:relative;z-index:5;margin:12px auto 0;width:fit-content;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:8px;direction:rtl}
 .plib-install[hidden]{display:none}
 #plibInstallBtn{padding:11px 24px;border:1px solid #d8b25c;border-radius:999px;background:linear-gradient(180deg,#241d0f,#12100b);color:#f7e6b8;font:600 14px "Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,232,161,.16);cursor:pointer}
 #plibInstallBtn:hover,#plibInstallBtn:focus-visible{background:linear-gradient(180deg,#33280f,#1a150c);outline:2px solid #f2d67c;outline-offset:3px}
@@ -247,6 +248,8 @@ body { background: #07080a; }
     hint.textContent = iOS ? 'من زر المشاركة ↑ في سفاري اختار «إضافة إلى الشاشة الرئيسية»' : 'من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»';
     hint.hidden = !hint.hidden;
   });
+  var x = document.getElementById('plibInstallX');
+  if (x) x.addEventListener('click', function(e){ e.stopPropagation(); hide(); });
   if ('serviceWorker' in navigator) {
     addEventListener('load', function(){
       navigator.serviceWorker.register('./1-sw.js').then(function(reg){ window.__plibPwa.sw = reg; }).catch(function(e){ window.__plibPwa.swErr = String(e); });

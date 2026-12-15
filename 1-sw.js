@@ -1,7 +1,7 @@
 /* مكتبة حمدي خالد للبرومبتات — service worker
    يخزّن صفحة مكتبة الصور وصفحة الأوامر وكل بياناتها، عشان الاتنين يفتحوا من غير نت.
    لو غيّرت أي ملف، غيّر رقم النسخة في CACHE. */
-const CACHE = 'hamdy-library-v18';
+const CACHE = 'hamdy-library-v19';
 const ASSETS = [
   './', './index.html', './text.html',
   './covers.js', './novels7.js', './fonts.js', './novels.json',

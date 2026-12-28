@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظام إنتاج الفيديو — ٧ خطوات | مكتبة الأوامر</title>
+<meta name="description" content="نظام إنتاج فيديو من ٧ خطوات: من الفكرة للسيناريو لجدول اللقطات لصور متناسقة فتحريك ففويس أوفر فتايملاين فمراجعة نهائية على Gemini. جاهز للنسخ بالعربي، مضبوط على روايات حمدي خالد.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+html, body { margin: 0; min-height: 100%; }
+body { background: #07080a; }
+.vs {
+  --gold: #d8b25c; --gold-l: #f5e3b4; --line: rgba(216,178,92,.22);
+  --ink: #f2e8d5; --dim: #a2988a;
+  background:
+    radial-gradient(1100px 460px at 50% -8%, rgba(216,178,92,.12), transparent 62%),
+    radial-gradient(700px 400px at 100% 100%, rgba(216,178,92,.06), transparent 60%),
+    #07080a;
+  color: var(--ink); min-height: 100vh; padding: clamp(14px,3vw,44px);
+  font-family: "Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+  box-sizing: border-box; line-height: 1.9;
+}
+.vs * { box-sizing: border-box; }
+.vs a { color: var(--gold-l); }
+.vs-head { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+.vs-brand { display: flex; align-items: center; gap: 14px; }
+.vs-mark { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(216,178,92,.55);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--gold); font-size: 18px;
+  background: radial-gradient(circle at 50% 30%, rgba(216,178,92,.22), transparent 70%); }
+.vs-brand h1 { margin: 0; font-family: "Amiri","Noto Naskh Arabic","Times New Roman",serif;
+  font-size: clamp(22px,3.2vw,32px); letter-spacing: .5px;
+  background: linear-gradient(180deg,#fbf0cf,#c99b3f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vs-brand p { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); }
+.vs-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.vs-nav a { text-decoration: none; font-size: 12px; color: #cbbf9f; border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 13px; }
+.vs-nav a:hover { border-color: rgba(216,178,92,.55); color: var(--gold-l); }
+.vs-orn { display: flex; align-items: center; gap: 10px; margin: 16px 0 22px; }
+.vs-orn span { height: 1px; flex: 1; background: linear-gradient(90deg,transparent,rgba(216,178,92,.5),transparent); }
+.vs-orn i { color: var(--gold); font-style: normal; font-size: 9px; }
+.vs-lead { font-size: 15px; color: #ddd0b4; max-width: 900px; margin: 0 0 18px; }
+.vs-box { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 0 0 16px;
+  background: linear-gradient(180deg,#0d0f12,#0a0b0d); }
+.vs-box.warn { border-color: rgba(216,178,92,.5); background: linear-gradient(180deg,#161208,#0d0b07); }
+.vs-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--gold-l); font-family: "Amiri","Noto Naskh Arabic",serif; }
+.vs-box p, .vs-box li { font-size: 13.5px; color: #d7cbb0; margin: 6px 0; }
+.vs-box ul { margin: 6px 0; padding-inline-start: 20px; }
+.vs-box b { color: var(--gold-l); }
+.vs-step { border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 0 0 18px;
+  background: linear-gradient(180deg,#0c0e11,#08090b); }
+.vs-step-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.vs-num { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #14100a;
+  background: linear-gradient(180deg,#f2dba2,#c99b3f); border: 1px solid #e8cd8b; }
+.vs-step h2 { margin: 0; font-size: 18px; color: var(--gold-l); font-family: "Amiri","Noto Naskh Arabic",serif; }
+.vs-step .vs-why { font-size: 13px; color: var(--dim); margin: 4px 0 12px; }
+.vs-step pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: #050607;
+  border: 1px solid rgba(216,178,92,.18); color: #eee3cb; font-size: 13px; line-height: 2;
+  white-space: pre-wrap; word-break: break-word; font-family: "Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif; }
+.vs-step pre b { color: var(--gold-l); }
+.vs-tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.vs-btn { border: 1px solid var(--line); background: #0c0e11; color: #d9cdb0; border-radius: 10px;
+  padding: 8px 14px; font-size: 12.5px; font-family: inherit; cursor: pointer; }
+.vs-btn:hover { border-color: rgba(216,178,92,.55); color: var(--gold-l); }
+.vs-btn.primary { background: linear-gradient(180deg,#f2dba2,#c99b3f); color: #14100a; border-color: #e8cd8b; font-weight: 700; }
+.vs-note { font-size: 12.5px; color: #cbbf9f; margin-top: 10px; padding-inline-start: 12px;
+  border-inline-start: 2px solid rgba(216,178,92,.4); }
+.vs-foot { margin: 34px 0 10px; text-align: center; font-size: 12px; color: #8d8577; }
+.vs-toast { position: fixed; inset-inline: 0; bottom: 22px; margin: auto; width: fit-content;
+  background: linear-gradient(180deg,#f2dba2,#c99b3f); color: #14100a; padding: 9px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9; }
+.vs-toast.on { opacity: 1; }
+@media (max-width: 640px) { .vs-step pre { font-size: 12.5px; line-height: 1.95; } }
+</style>
+</head>
+<body>
+<div class="vs">
+
+  <div class="vs-head">
+    <div class="vs-brand">
+      <span class="vs-mark">٧</span>
+      <div>
+        <h1>نظام إنتاج الفيديو</h1>
+        <p>سبع خطوات من الفكرة لحد المراجعة النهائية قبل النشر</p>
+      </div>
+    </div>
+    <nav class="vs-nav">
+      <a href="./index.html">مكتبة الصور والأغلفة</a>
+      <a href="./text.html">أوامر الكتابة والتحليل</a>
+      <a href="https://seemoova-source.github.io/siraj-web/">مكتبة السراج</a>
+    </nav>
+  </div>
+
+  <div class="vs-orn"><span></span><i>◆</i><span></span></div>
+
+  <p class="vs-lead">
+    النظام ده مبني على الحاجتين اللي بعتهم حمدي: السبعة برومبتات المترتبين، والـ Master Prompt والـ SKILL.
+    الأنضج منهم اتاخد، والزيادة اتحطت في مكانها: خطوة استقبال قبل أي حاجة، بوابة «خطوة واحدة في الرسالة»،
+    حساب كلمات على المدة، نسختين للفويس أوفر، مستويات صوت رقمية، ومناطق أمان للكابشن.
+    وكل برومبت فيه مكان لـ<b>وصف الشخصية الثابت</b> و<b>نبرة الصوت</b> عشان يتنقلوا معاك من أول سطر لآخر لقطة.
+  </p>
+
+  <div class="vs-box warn">
+    <h3>القاعدة الحاكمة (كلام حمدي)</h3>
+    <ul>
+      <li><b>الخطوات ١ لـ ٦ في نفس الشات، بالترتيب.</b> ممنوع تفتح شات جديد لكل برومبت، عشان الأداة تفضل فاكرة الهوك والجمهور ووصف الشخصية الثابت ونبرة الصوت من أول سطر لآخر لقطة.</li>
+      <li><b>الخطوة ٧ بس على أداة تانية:</b> بعد المونتاج وتصدير الـ MP4، ارفع الملف على Gemini أو Google AI Studio، لأن الشاتات النصية مش بتتفرج على الفيديو ولا بتسمع الصوت.</li>
+      <li>خطوة واحدة في الرسالة. بعد كل خطوة الأداة تقف وتسألك: نكمل، ولا نعدّل، ولا نتخطى.</li>
+    </ul>
+  </div>
+
+  <div class="vs-box">
+    <h3>الثوابت اللي بنشتغل بيها (نسخة روايات حمدي خالد)</h3>
+    <ul>
+      <li><b>الصورة:</b> أنمي سينمائي، خلفيات مرسومة، ذهبي دافي مع بنفسجي غامق، إضاءة فوانيس، غبار في الهوا، حبيبات فيلم خفيفة.</li>
+      <li><b>الصوت:</b> راوٍ رجل واحد (شارون): عميق، دافي، أبطأ ١٠٪ من الطبيعي، وقفة عند كل نقطة.</li>
+      <li><b>الكلام:</b> سرد بالفصحى المبسطة، والحوار بالعامية المصرية الخفيفة.</li>
+      <li><b>النص على الشاشة:</b> أسفل الكادر بالذهبي، نفس كلام الراوي، سطرين كحد أقصى.</li>
+      <li><b>الافتتاح:</b> اسم الرواية والمؤلف، وبعدهم رقم الفصل وعنوانه. <b>الختام:</b> «إنشاء: م. حمدي خالد».</li>
+      <li><b>مجاني بالكامل:</b> مفيش وحدات مدفوعة. لو أداة خلصت، ننقل للي بعدها أو نعمل الحركة بالزوم والبان على الصورة الثابتة.</li>
+    </ul>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٠</span><h2>الاستقبال: خمس أسئلة قبل أي شغل</h2></div>
+    <p class="vs-why">لو مفتحتش بالخطوة دي، الأداة هتكتب كلام عام ومالوش علاقة بشغلك.</p>
+    <pre id="p0">اشتغل معايا كمدير إنتاج ومخرج فيديوهات قصيرة. هدفنا نمشي على نظام من ٧ خطوات متسلسلة من الفكرة لحد المراجعة النهائية قبل النشر، وخطوة واحدة بس في كل رسالة.
+
+قبل أي حاجة، اسألني الأسئلة الخمسة دي في رسالة واحدة قصيرة واستنى إجابتي:
+١) فكرة الفيديو أو هدفه؟
+٢) مين الجمهور المستهدف؟
+٣) المدة والمقاس (٣٠ / ٦٠ / ٩٠ ثانية، ومقاس ٩:١٦ رأسي ولا ١٦:٩ أفقي)؟
+٤) اللهجة والنبرة (فصحى مبسطة / مصرية عامية / ميكس، وهادي ولا حماسي)؟
+٥) التنفيذ إزاي (صور وفيديو AI / تصوير حقيقي / تسجيل شاشة وموشن جرافيك / ميكس)؟
+
+بعد ما أجاوب، امشي خطوة واحدة في كل رسالة، وبعد كل خطوة قف واسألني: نكمل للخطوة اللي بعدها، ولا نعدّل، ولا نتخطاها؟
+حافظ على الترابط الكامل بين الخطوات (نفس الفكرة والجمهور والمدة والمقاس ونبرة الصوت ووصف الشخصية والألوان). ولو عدّلت في خطوة قديمة، قولي إيه اللي محتاج يتحدّث في الخطوات اللي بعدها.</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p0">انسخ البرومبت</button></div>
+  </div>
+
+  <div class="vs-box">
+    <h3>كتلة السياق الثابت (الصقها في أول الشات وارجع الصقها في كل خطوة)</h3>
+    <pre id="anchor">سياق المشروع (ثابت لا يتغير):
+- العمل: رواية «…» لـ حمدي خالد. الجمهور: قرّاء الروايات من ١٦ سنة وأكبر، ومحتوى آمن للمشاهدة العائلية.
+- الهدف: فيديو تشويقي يخلّي المشاهد يدور على الرواية ويشترك في القناة.
+- المدة: ٩٠ ثانية. المقاس: ١٦:٩ لليوتيوب، ونسخة ٩:١٦ للريلز.
+- اللغة: سرد بالفصحى المبسطة، وحوار بالعامية المصرية الخفيفة. النبرة: هادئة، حكواتي، مش مؤداة.
+- الصوت: راوٍ رجل واحد (شارون) عميق دافي، أبطأ ١٠٪ من الطبيعي، من غير مزيكا عالية تحت الكلام.
+- الصورة: أنمي سينمائي، خلفيات مرسومة، ذهبي دافي مع بنفسجي غامق، إضاءة فوانيس، غبار، حبيبات فيلم خفيفة.
+- النص على الشاشة: أسفل الكادر بالذهبي، نفس كلام الراوي، سطرين كحد أقصى.
+- التوقيع: اسم الرواية والمؤلف في أول ٤ ثواني، و«إنشاء: م. حمدي خالد» في آخر الفيديو.
+- وصف الشخصية الثابت: [يُملأ من الخطوة ٣ ويُعاد لصقه حرفيًا في كل خطوة بعدها]
+- نبرة الصوت: [تُملأ من الخطوة ٥ وتُعاد لصقها حرفيًا في كل خطوة بعدها]</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="anchor">انسخ الكتلة</button></div>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">١</span><h2>من الفكرة لسيناريو يتسمع</h2></div>
+    <p class="vs-why">السيناريو بيتكتب للودن مش للعين. المدة بتتحسب بكلام، مش بإحساس.</p>
+    <pre id="p1">اشتغل ككاتب سيناريو ومخرج فيديوهات قصيرة، وكاتب حكواتي للروايات.
+
+السياق الثابت: [الصق كتلة السياق الثابت هنا]
+الفكرة: [سطر واحد] | الجمهور: [...] | المدة: ٩٠ ثانية | اللهجة: فصحى مبسطة وحوار بالعامية الخفيفة.
+
+اكتب سيناريو جاهز للفويس أوفر، بميزانية كلمات من ١٩٠ لـ ٢١٠ كلمة (٢ لـ ٢.٣ كلمة في الثانية).
+- ممنوع أي مقدمة ترحيبية أو «في الفيديو النهاردة».
+- أول ٣ ثواني هوك بصري وصوتي يوقف التمرير، وتحته بديلين، سطر واحد لكل بديل.
+- بعد الثلاثين ثانية حط نقطة إعادة شد: سؤال أو معلومة تقلب التوقع.
+- اقفل بسطر يخلّي اللي سمعه يدور على الرواية، من غير توسل للايكات.
+- الجمل قصيرة وسريعة، وكل جملة تنتهي بنَفَس.
+
+طلع النتيجة في جدول: الوقت التقريبي | الكلام اللي هيتقال | اللقطة اللي هتظهر | النص اللي هيتكتب على الشاشة.
+وفي الآخر اكتب سطرين: «وصف الشخصية الثابت» و«نبرة الصوت» اللي هيتنقلوا للخطوات الجاية.
+وبعد ما تخلص، قف واسألني: نكمل ولا نعدّل؟</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p1">انسخ البرومبت</button></div>
+    <p class="vs-note">عندنا: الهوك في رواياتنا بيبقى تفصيلة غريبة في مكان عادي (ساعة واقفة، هدهد مكسور الجناح، رجل رمادي في سوق). ابدأ بيها، مش بتعريف المكان.</p>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٢</span><h2>جدول اللقطات بالثانية</h2></div>
+    <p class="vs-why">هنا الفيديو بيتولد أو بيموت. مجموع الثواني لازم يساوي المدة بالظبط.</p>
+    <pre id="p2">اشتغل كمخرج ومونتير. خد السيناريو المعتمد اللي فوق وقسّمه جدول لقطة بلقطة.
+
+- أول ٣ لـ ٥ ثواني: قطع سريع من ١.٥ لـ ٢.٥ ثانية للهوك.
+- باقي الفيديو: من ٦ لـ ١٢ ثانية للقطة، لأن السرد الحكواتي محتاج يتنفس، مش ريلز سريعة.
+- اتأكد إن مجموع الثواني = ٩٠ بالظبط، وسيب ٣ ثواني في الآخر لشاشة التوقيع.
+
+الأعمدة: # | من - إلى | المدة | نوع اللقطة وزاوية الكاميرا | وصف المشهد | حركة الكاميرا | النص على الشاشة | مؤثر صوتي / انتقال.
+
+قواعد الحركة: حركة كاميرا واحدة هادية في كل لقطة (دخول بطيء، خروج بطيء، بان لطيف). ممنوع لفات سريعة أو تحريك إيدين معقد أو وش بيتكلم.
+
+وبعد الجدول، قف واسألني: نكمل ولا نعدّل؟</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p2">انسخ البرومبت</button></div>
+    <p class="vs-note">قاعدة عندنا: اللقطة اللي فيها انفعال (اكتشاف، مواجهة) تاخد ٤ لـ ٦ ثواني. اللقطة الوصفية تاخد ٨ لـ ١٢.</p>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٣</span><h2>صور متناسقة: نفس الشخصية ونفس الستايل</h2></div>
+    <p class="vs-why">التناسق مش بيجي من الحظ، بيجي من فقرة ثابتة بتتلصق في كل برومبت.</p>
+    <pre id="p3">اشتغل كمدير فني. بناءً على جدول اللقطات اللي فوق، اعمل حاجتين بالترتيب:
+
+أولًا: اكتبلي فقرة إنجليزي ثابتة (Style &amp; Character Anchor) توصف شكل الشخصية واللبس والإضاءة ولوحة الألوان والمقاس، ومعاها منع صريح:
+no text, no letters, no watermark, no logo, no extra fingers, no deformed anatomy.
+وبعدها ترجمتها بالعربي في سطرين عشان أعرف أشرحها لأي حد.
+
+ثانيًا: اكتبلي برومبت صورة إنجليزي مستقل لكل لقطة في الجدول، بنفس الفقرة الثابتة حرفيًا، وغيّر بس الحدث وزاوية الكاميرا والمقاس.
+
+قواعد:
+- أول صورة تتولد هي المرجع البصري للشخصية. لو الأداة بتاخد صورة مرجعية، ارفعها مع كل برومبت بعد كده.
+- المقاس ١٦:٩ بحد أدنى ١٢٨٠×٧٢٠، وسيب ٨٪ هامش زيادة حوالين الكادر عشان القص والزوم.
+- ممنوع أي كلام أو لافتات جوه الصورة، النص بيتحط في المونتاج مش في الصورة.
+- في آخر الشغل، اكتب سطر «وصف الشخصية الثابت» النهائي (إنجليزي وعربي) عشان يتنقل للخطوة ٤.
+
+وبعد ما تخلص، قف واسألني: نكمل ولا نعدّل؟</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p3">انسخ البرومبت</button></div>
+    <p class="vs-note">الأدوات المجانية اللي بنستخدمها: مولّدات الصور المجانية على حساب حمدي، ولو خلصت الحصة ننقل للي بعدها. ممنوع ندفع وحدات.</p>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٤</span><h2>تحريك الصور بحركة هادية بدون تشويه</h2></div>
+    <p class="vs-why">أي حركة زيادة بتكسر الوش. الحركة الواحدة الهادية هي اللي بتخلي الصورة تبان حية.</p>
+    <pre id="p4">اشتغل كمخرج Image-to-Video. دي الصور أو أرقام اللقطات اللي معايا: [...].
+
+اكتبلي لكل صورة برومبت حركة إنجليزي قصير (سطر لسطرين):
+- ما تعيدش وصف الصورة من الأول، اوصف الحركة بس.
+- حركة كاميرا واحدة هادية في كل لقطة (slow push-in، أو gentle pan، أو subtle drift).
+- حركة ثانوية خفيفة: غبار، دخان، ضوء فانوس بيرف، جناح طاير.
+- مدة اللقطة بالسانية.
+- ممنوع: spin، whip pan، تحريك إيدين أو وش بيتكلم، أي حاجة بتشوّه الملامح.
+
+ولو الأداة مش متاحة أو الوحدات خلصت، قولي البديل المجاني: زوم وبان بطيء على الصورة الثابتة (Ken Burns) بمعدل ٣ لـ ٥٪ في الثانية، بنفس الإحساس من غير تشويه.
+
+وبعد ما تخلص، قف واسألني: نكمل ولا نعدّل؟</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p4">انسخ البرومبت</button></div>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٥</span><h2>الفويس أوفر: نبرة ووقفات طبيعية</h2></div>
+    <p class="vs-why">نفس الكلام اللي بيتقري بالعين بيتلخبط لما يتسمع. الخطوة دي بتعيد صياغته للودن.</p>
+    <pre id="p5">اشتغل كمخرج صوتي. خد نص الكلام من السيناريو وأعد صياغته للودن مش للعين.
+
+- شيل الكلمات التقيلة في النطق، وقصّر الجمل عشان النفس.
+- حط بين قوسين: النبرة، السرعة، أماكن الوقفات، والكلمات اللي محتاجة تشديد.
+
+وطلّعلي نسختين واضحتين:
+(أ) نسخة إخراج: فيها النبرات والوقفات بين قوسين، للسجل بصوتي أو لتوجيه أي حد بيسجل.
+(ب) نسخة TTS نضيفة: من غير أي أقواس ولا ملاحظات، بتشكيل على الكلمات اللي ممكن تتنطق غلط، وعلامات ترقيم مظبوطة.
+
+ثوابت الصوت عندنا: راوٍ رجل واحد (شارون)، عميق ودافي، أبطأ ١٠٪ من الطبيعي، وقفة نص ثانية عند كل نقطة، وثانية كاملة قبل الجملة الأخيرة.
+
+وفي الآخر اكتب سطر «نبرة الصوت» النهائي اللي هيتنقل للخطوة ٦.
+
+وبعد ما تخلص، قف واسألني: نكمل ولا نعدّل؟</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p5">انسخ البرومبت</button></div>
+    <p class="vs-note">النسخة النضيفة (ب) هي اللي بتتبعت لمولّد الصوت زي ما هي. أي قوس فيها بيتقري بصوته.</p>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٦</span><h2>خريطة التايملاين والمونتاج</h2></div>
+    <p class="vs-why">هنا بيتحدد شكل الفيديو النهائي: إيقاع، انتقالات، مستويات صوت، وألوان.</p>
+    <pre id="p6">اشتغل كمونتير سوشيال ميديا. معايا السيناريو واللقطات ومدة الفويس أوفر: [...].
+
+اعمللي خريطة تنفيذ سريعة أشتغل عليها في CapCut أو Premiere أو DaVinci تحددلي:
+- إيقاع القطع في أول ٥ ثواني مقارنة بباقي الفيديو.
+- أماكن الزوم والانتقالات اللي تكسر الملل.
+- فين أحط المؤثرات الصوتية.
+- جو المزيكا الخلفية ومستواها تحت الكلام.
+- توجيه سريع للألوان يطابق الخطوة ٣.
+- مناطق أمان الكابشن، والنص أسفل الكادر بالذهبي.
+
+مستويات الصوت الابتدائية: الراوي ذروته من ‎-٦ لـ ‎-٣ dB، المزيكا تحت الكلام من ‎-٢٤ لـ ‎-١٨ dB، المؤثرات من ‎-١٤ لـ ‎-٨ dB، والهدف النهائي ‎-١٤ LUFS.
+التصدير: MP4 H.264، مقاس ١٩٢٠×١٠٨٠ (و١٠٨٠×١٩٢٠ للريلز)، ٢٥ أو ٣٠ إطار ثابت.
+
+وفي الآخر جهّزلي برومبت الخطوة ٧ متعبّى ببيانات شاتنا (الهدف والجمهور والمدة) عشان أنسخه زي ما هو.</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p6">انسخ البرومبت</button></div>
+  </div>
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٧</span><h2>مراجعة الفيديو النهائي — على Gemini</h2></div>
+    <p class="vs-why">الخطوة دي لوحدها، في أداة تانية، على ملف الـ MP4 بعد التصدير. الشات النصي مش بيشوف الفيديو.</p>
+    <pre id="p7">اشتغل كمدير جودة ومخرج فيديوهات سوشيال ميديا. ده الفيديو النهائي، هدفه: [...]، وجمهوره: [...]، ومدته المستهدفة: [...].
+
+اتفرج واسمع بجد، وقيمهولي بصراحة ومن غير مجاملات. قولي بالثانية بالظبط:
+١) هل أول ٣ ثواني بتشد فعلًا ولا فيها مط؟
+٢) فين اللحظة اللي المشاهد ممكن يزهق ويقلب فيها؟
+٣) هل المزيكا مغطية على الكلام، أو فيه تقطيع أو نفس مزعج؟
+٤) تقييمك للصورة والألوان والإضاءة، ووضوح الكابشن، ومناطق الأمان؟
+٥) فيه أي غلطة بصرية أو عدم تزامن بين الصوت والصورة؟
+
+واختم بأهم ٥ تعديلات مرتبة بالأولوية، بالتوقيت بالثانية والتعديل التنفيذي الدقيق لكل واحد.</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p7">انسخ البرومبت</button></div>
+    <p class="vs-note">عندنا: بعد المراجعة، الفيديو بيتبعت لحمدي يراجعه بنفسه قبل أي نشر.</p>
+  </div>
+
+  <div class="vs-box">
+    <h3>الفرق بين النسختين (عشان تعرف إيه اللي اتضاف)</h3>
+    <ul>
+      <li><b>السبعة برومبتات:</b> أسرع في النسخ، كل برومبت واقف لوحده، ومفيهوش بوابة بين الخطوات.</li>
+      <li><b>Master Prompt + SKILL:</b> بيضيفوا خطوة استقبال بخمس أسئلة، بوابة «خطوة واحدة في الرسالة»، حساب كلمات على المدة، هوكين بديلين، نقطة إعادة شد، نسختين للفويس أوفر، مستويات صوت رقمية، مناطق أمان للكابشن، وإعدادات تصدير، وتسليم إجباري للخطوة ٧ على أداة متعددة الوسائط.</li>
+      <li><b>اللي في الصفحة دي:</b> الاتنين مع بعض، وكل اللي خاص بشغلنا محطوط جوه البرومبت نفسه (شارون، الفصحى والعامية، النص أسفل الكادر بالذهبي، اسم الرواية والتوقيع، ومنع الوحدات المدفوعة).</li>
+    </ul>
+  </div>
+
+  <div class="vs-box">
+    <h3>مثال منفّذ بالنظام ده</h3>
+    <p>النظام اتطبق فعليًا على رواية «حكاية نوح والهدهد»: فكرة ← سيناريو ← جدول لقطات ← صور متناسقة ← تحريك ← فويس أوفر ← تايملاين ← MP4، وبآخر الفيديو «إنشاء: م. حمدي خالد». الفيديو اتبعت لحمدي يراجعه قبل أي نشر.</p>
+  </div>
+
+  <div class="vs-foot">مكتبة الأوامر — حمدي خالد · نظام إنتاج الفيديو (٧ خطوات)</div>
+</div>
+<div class="vs-toast" id="toast">اتنسخ</div>
+<script>
+(function(){
+  var t = document.getElementById('toast');
+  function toast(msg){ t.textContent = msg || 'اتنسخ'; t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); }, 1400); }
+  function fallback(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(); } catch(e) { toast('مش قادر أنسخ، حدد النص بإيدك'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ toast(); }, function(){ fallback(text); });
+      } else { fallback(text); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

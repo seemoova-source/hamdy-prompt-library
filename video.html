@@ -100,6 +100,25 @@ body { background: #07080a; }
 @keyframes idsweep { from { right: 0; } to { right: 100%; } }
 @media (prefers-reduced-motion: reduce) { .id-head { animation: none; right: 0; } }
 @media (max-width: 640px) { .vs-step pre { font-size: 12.5px; line-height: 1.95; } }
+
+/* ---------- مراجع من حمدي ---------- */
+.refs { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 12px; margin: 0 0 16px; }
+.ref { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+  background: linear-gradient(180deg,#0d0f12,#0a0b0d); }
+.ref-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
+.ref-n { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 12.5px; color: #14100a;
+  background: linear-gradient(180deg,#f2dba2,#c99b3f); border: 1px solid #e8cd8b; }
+.ref h4 { margin: 0; font-size: 15px; color: var(--gold-l); font-family: "Amiri","Noto Naskh Arabic",serif; }
+.ref small { display: block; color: var(--dim); font-size: 11.5px; margin-top: 2px; }
+.ref p { font-size: 13px; color: #d7cbb0; margin: 6px 0 0; }
+.ref-kv { display: flex; gap: 8px; font-size: 12.5px; margin-top: 8px; padding-top: 7px;
+  border-top: 1px dashed rgba(216,178,92,.2); }
+.ref-kv b { color: var(--gold); flex: 0 0 84px; }
+.ref-kv span { color: #cfc3a8; flex: 1; min-width: 0; }
+.ref-kv code { font-family: ui-monospace,Menlo,monospace; font-size: 11.5px; color: #e8dcc0; }
+.ref video { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 10px;
+  background: #050607; display: block; }
 </style>
 </head>
 <body>
@@ -430,6 +449,73 @@ no text, no letters, no watermark, no logo, no extra fingers, no deformed anatom
   <div class="vs-box">
     <h3>مثال منفّذ بالنظام ده</h3>
     <p>النظام اتطبق فعليًا على رواية «حكاية نوح والهدهد»: فكرة ← سيناريو ← جدول لقطات ← صور متناسقة ← تحريك ← فويس أوفر ← تايملاين ← MP4، وبآخر الفيديو «إنشاء: م. حمدي خالد». الراوي في النسخة النهائية شارون من Gemini TTS، ومدة كل لقطة = مدة سطرها الصوتي بالثانية. الفيديو اتبعت لحمدي يراجعه قبل أي نشر.</p>
+  </div>
+
+
+  <div class="vs-box" id="refs">
+    <h3>مراجع من حمدي (كل مرجع بستايله)</h3>
+    <p><b>القاعدة، بكلامه:</b> «أنا مليش ستايل معين». يعني مفيش ستايل واحد نلزم بيه كل حاجة. كل ريل أو لينك بيبعته هو ستايل الحاجة دي، والشغل الجديد يمشي على مرجعه هو، مش على ستايل موحّد.</p>
+    <p>كل كارت تحت فيه خمس حاجات: المرجع، وشكله بالظبط، والتقنية اللي وراه، والكود اللي بيعمله، وفين اتطبّق.</p>
+  </div>
+
+  <div class="refs">
+
+    <div class="ref">
+      <div class="ref-top"><span class="ref-n">١</span><div>
+        <h4>كود التحقق: قلاب المفتاح</h4>
+        <small>ريل إنستجرام · @uixalamin75 · DhR5VlCRg0o</small>
+      </div></div>
+      <p>٦ خانات كود. كل رقم بيكتبه المستخدم بيشد شريط مطاطي والمفتاح الذهبي بيرتفع معاه. الكود الصح: المفتاح بيركب جوه القفل، القفل يبقى أخضر، و«اتفتح». الكود الغلط: المفتاح يرتد لفوق، الخانات والقفل يحمروا، وعدّاد المحاولات ينقص.</p>
+      <div class="ref-kv"><b>التقنية</b><span>سبرينج حقيقي على مسار SVG (stiffness 220، damping 17)، مش أنيميشن CSS. حالات واضحة: فاضي ← بيكتب ← مشدود ← اتفتح / غلط.</span></div>
+      <div class="ref-kv"><b>الكود</b><span><a href="https://seemoova-source.github.io/glass-ui/otp-slingshot.html">otp-slingshot.html</a> · HTML و CSS و JS خام، من غير أي فريمووركس</span></div>
+      <div class="ref-kv"><b>فين اتطبّق</b><span>الكومبوننت رقم ١٠ في <a href="https://seemoova-source.github.io/glass-ui/">مكتبة الزجاج</a></span></div>
+    </div>
+
+    <div class="ref">
+      <div class="ref-top"><span class="ref-n">٢</span><div>
+        <h4>تسع تفاعلات زجاجية</h4>
+        <small>ريل إنستجرام · @uixalamin75 · DghuhtEvqoZ</small>
+      </div></div>
+      <p>نسخ سائل، ضغط مطوّل للحذف، سحب للدفع، رسالة صوتية، صوت مطاطي، مشاركة متفتحة، بحث حي، عدّاد سلة، مفتاح ثيم. كل واحد فيهم حركة واحدة واضحة على مادة زجاج، من غير زيادة.</p>
+      <div class="ref-kv"><b>التقنية</b><span>زجاج بـbackdrop-filter وحدود رقيقة، وحركة على transform وopacity بس عشان تفضل ناعمة على الموبايل.</span></div>
+      <div class="ref-kv"><b>الكود</b><span><a href="https://seemoova-source.github.io/glass-ui/">مكتبة الزجاج</a> · ٩ ملفات، كل واحد يفتح لوحده ويتنسخ منه</span></div>
+      <div class="ref-kv"><b>فين اتطبّق</b><span>كل الكومبوننتس اللي في المكتبة، ومنها اتبنى كارت «قلاب المفتاح»</span></div>
+    </div>
+
+    <div class="ref">
+      <div class="ref-top"><span class="ref-n">٣</span><div>
+        <h4>بارالاكس بعمق</h4>
+        <small>ريل فيسبوك · 1FZo5dhFpG</small>
+      </div></div>
+      <p>الصورة مش بتتحرك كطبقة واحدة. كل شريط أفقي بيتحرك بسرعة تخص عمقه: فوق شبه واقف، وتحت بيوصل ١٥ بكسل. العين بتحس إن الكادر فيه عمق من غير ما الصورة تتشوه.</p>
+      <div class="ref-kv"><b>التقنية</b><span>إزاحة أفقية لكل صف على حدة، بمقدار ٢٦ بكسل في أقصى الحالات، مضروبة في عمق الصف وفي جيب الوقت، مع زوم خفيف من ١ لـ ١.٠٥.</span></div>
+      <div class="ref-kv"><b>الكود</b><span>سكربت بايثون صغير + ffmpeg، بيتنفذ في ثواني على أي صورة ثابتة. مفيش أداة مدفوعة.</span></div>
+      <div class="ref-kv"><b>فين اتطبّق</b><span>ديمو ١٠ ثوان تحت: نفس الصورة، الأول زوم ثابت وبعدين بارالاكس</span></div>
+      <video src="./demos/parallax_demo.mp4" controls playsinline preload="metadata"></video>
+    </div>
+
+    <div class="ref">
+      <div class="ref-top"><span class="ref-n">٤</span><div>
+        <h4>شاشة مقسومة</h4>
+        <small>من حمدي نفسه</small>
+      </div></div>
+      <p>نص الشاشة فوق فيه اللقطة الناتجة، ونصها التاني فيه نص البرومبت بيتكتب سطر سطر. الفكرة إن المشاهد يشوف الصنعة وهي بتتعمل، مش النتيجة لوحدها.</p>
+      <div class="ref-kv"><b>التقنية</b><span>كادر ٩:١٦ مقسوم، حركة واحدة هادية فوق، ونص ثابت بيتكتب تحت. من غير فويس أوفر.</span></div>
+      <div class="ref-kv"><b>الكود</b><span><a href="#p8">البرومبت كامل في «أوضاع عرض إضافية»</a></span></div>
+      <div class="ref-kv"><b>فين اتطبّق</b><span>على «حكاية نوح والهدهد» في ٢٤ ثانية، ٣ خطوات، وآخرها شاشة التوقيع</span></div>
+    </div>
+
+    <div class="ref">
+      <div class="ref-top"><span class="ref-n">٥</span><div>
+        <h4>السبعة برومبتات والإنفوجرافيك</h4>
+        <small>من حمدي على تليجرام</small>
+      </div></div>
+      <p>الأساس اللي الصفحة دي كلها اتبنت منه: سبع خطوات مترتبة من الفكرة لحد المراجعة النهائية، والإنفوجرافيك اللي بيشرحهم.</p>
+      <div class="ref-kv"><b>التقنية</b><span>مفيش. البرومبتات نفسها هي التقنية، والزيادة الوحيدة هي بوابة «خطوة واحدة في الرسالة» وحساب الكلمات على المدة.</span></div>
+      <div class="ref-kv"><b>الكود</b><span>الخطوات ٠ لـ ٧ فوق في نفس الصفحة، كل واحدة فيها زرار نسخ</span></div>
+      <div class="ref-kv"><b>فين اتطبّق</b><span>الصفحة دي، وفيديو «حكاية نوح والهدهد»</span></div>
+    </div>
+
   </div>
 
   <div class="vs-foot">مكتبة الأوامر — حمدي خالد · نظام إنتاج الفيديو (٧ خطوات)</div>

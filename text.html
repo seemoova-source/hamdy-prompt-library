@@ -210,6 +210,9 @@ body { background: #07080a; }
 .mfc-navwrap { margin: 12px 0 4px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="plib-install" id="plibInstall" hidden>
@@ -311,6 +314,40 @@ body { background: #07080a; }
   background: linear-gradient(165deg, #12141a, #0a0b0d 60%); margin-bottom: 6px; }
 .mfc-tpl-head .mfc-actions { margin-top: 14px; }
 .mfc-tpl-head h1 { margin-top: 4px; }
+
+/* ---------- الهوية البصرية ---------- */
+.idbox { border: 1px solid var(--line, rgba(216,178,92,.2)); border-radius: 16px; padding: 16px 18px; margin: 0 0 16px;
+  background: linear-gradient(180deg,#0e1013,#090a0c); }
+.idbox h3 { margin: 0 0 8px; font-size: 15px; color: var(--gold-l, #f5e3b4); font-family: "Amiri","Noto Naskh Arabic",serif; }
+.idbox p, .idbox li { font-size: 13.5px; color: #d7cbb0; margin: 6px 0; }
+.idbox ul { margin: 6px 0; padding-inline-start: 20px; }
+.idbox b { color: var(--gold-l, #f5e3b4); }
+.idbox pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: #050607; border: 1px solid rgba(216,178,92,.18); color: #eee3cb; font-size: 13px; line-height: 2; white-space: pre-wrap; word-break: break-word; font-family: "Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif; }
+.id-sub { font-size: 12.5px; font-weight: 700; letter-spacing: .6px; color: var(--gold, #d8b25c); margin: 18px 0 8px; }
+.id-sub:first-of-type { margin-top: 12px; }
+.id-pal { display: grid; grid-template-columns: repeat(auto-fit,minmax(104px,1fr)); gap: 8px; }
+.id-chip { border: 1px solid var(--line, rgba(216,178,92,.2)); border-radius: 12px; padding: 8px; background: #0a0b0d; text-align: center; }
+.id-chip span { display: block; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.09); margin-bottom: 6px; }
+.id-chip b { display: block; color: #e8dcc0; font-size: 10.5px; letter-spacing: .4px; font-family: ui-monospace,Menlo,monospace; }
+.id-chip i { display: block; color: var(--dim, #a2988a); font-style: normal; font-size: 11px; margin-top: 2px; }
+.id-fonts { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 8px; }
+.id-font { border: 1px solid var(--line, rgba(216,178,92,.2)); border-radius: 12px; padding: 10px 14px; background: #0a0b0d; }
+.id-font .n { font-size: 11px; color: var(--gold, #d8b25c); letter-spacing: .3px; }
+.id-font .s { font-size: 26px; color: #f4ead6; margin: 6px 0 6px; line-height: 1.7; }
+.id-font p { font-size: 11.5px; color: var(--dim, #a2988a); margin: 0; }
+.id-rhythm { border: 1px solid var(--line, rgba(216,178,92,.2)); border-radius: 12px; padding: 12px 14px 14px; background: #0a0b0d; }
+.id-strip { position: relative; display: flex; height: 32px; border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(216,178,92,.18); background: #050607; margin-bottom: 10px; }
+.id-strip i { display: flex; align-items: center; justify-content: center; font-style: normal;
+  font-size: 10.5px; font-weight: 700; color: #14100a; }
+.id-strip i:nth-child(odd) { background: linear-gradient(180deg,#f2dba2,#d8b25c); }
+.id-strip i:nth-child(even) { background: linear-gradient(180deg,#c99b3f,#9a7530); color: #0b0c0e; }
+.id-head { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff;
+  box-shadow: 0 0 9px rgba(255,255,255,.75); animation: idsweep 30s linear infinite; }
+@keyframes idsweep { from { right: 0; } to { right: 100%; } }
+@media (prefers-reduced-motion: reduce) { .id-head { animation: none; right: 0; } }
+.id-tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.id-note { font-size: 12.5px; color: #cbbf9f; margin-top: 10px; padding-inline-start: 12px; border-inline-start: 2px solid rgba(216,178,92,.4); }
 
 </style>
 <script src="./fonts.js"></script>
@@ -528,6 +565,80 @@ function cardHTML(t){
       +'</div>'
     +'</div></div></div>';
 }
+/* ---- صندوق الهوية البصرية (نفس صندوق صفحة نظام الفيديو) ---- */
+function identityBox(){
+  return `<div class="idbox" id="identity">
+    <h3>الهوية البصرية (ثابتة لكل فيديو ولكل صفحة)</h3>
+    <p>اللي تحت ده مش اقتراح، ده اللي شغلنا بيطلع بيه فعلاً. أي فيديو أو صفحة جديدة تبدأ من هنا، فالنتيجة تتعرّف من أول فريم ومن غير ما تجتهد كل مرة.</p>
+
+    <div class="id-sub">الألوان</div>
+    <div class="id-pal">
+      <div class="id-chip"><span style="background:#07080a"></span><b>#07080A</b><i>خلفية الليل</i></div>
+      <div class="id-chip"><span style="background:#0d0f12"></span><b>#0D0F12</b><i>سطح الكارت</i></div>
+      <div class="id-chip"><span style="background:#d8b25c"></span><b>#D8B25C</b><i>الذهبي الأساسي</i></div>
+      <div class="id-chip"><span style="background:#f2d48a"></span><b>#F2D48A</b><i>ذهبي الكابشن</i></div>
+      <div class="id-chip"><span style="background:#f5e3b4"></span><b>#F5E3B4</b><i>ذهبي العناوين</i></div>
+      <div class="id-chip"><span style="background:#f2e8d5"></span><b>#F2E8D5</b><i>الحبر</i></div>
+      <div class="id-chip"><span style="background:#4a3363"></span><b>#4A3363</b><i>بنفسجي التوهج</i></div>
+    </div>
+
+    <div class="id-sub">الخطوط (خطين بس)</div>
+    <div class="id-fonts">
+      <div class="id-font">
+        <div class="n">Amiri Bold — العناوين</div>
+        <div class="s" style="font-family:'Amiri','Noto Naskh Arabic',serif;font-weight:700;font-size:30px">حكاية نوح والهدهد</div>
+        <p>عناوين الواجهة وأسماء الروايات وأغلفة الكتب. ولو الخط مش متاح، يقع على Noto Naskh Arabic.</p>
+      </div>
+      <div class="id-font">
+        <div class="n">Noto Naskh Arabic Bold — الكابشن والنص</div>
+        <div class="s" style="font-family:'Noto Naskh Arabic',serif;font-weight:700">وطلع الهدهد من بين الشجر</div>
+        <p>كابشن الفيديو: ٥٨ بكسل على كادر عرضه ١٩٢٠ وطوله ١٠٨٠، سطرين كحد أقصى، بعيد ١١٨ بكسل عن آخر الكادر، بظل أسود خفيف عشان يتقرا على أي خلفية.</p>
+      </div>
+    </div>
+
+    <div class="id-sub">إيقاع الحركة (٣٠ ثانية كمثال)</div>
+    <div class="id-rhythm">
+      <div class="id-strip" aria-hidden="true">
+        <i style="flex:1.5">١.٥</i><i style="flex:2">٢</i><i style="flex:2.5">٢.٥</i><i style="flex:8">٨</i><i style="flex:10">١٠</i><i style="flex:6">٦</i>
+        <span class="id-head"></span>
+      </div>
+      <ul>
+        <li><b>أول ٥ ثواني:</b> ٣ لقطات سريعة ١.٥–٢.٥ ثانية. الهوك هنا، مش في الكلام.</li>
+        <li><b>بعد كده:</b> لقطة سردية من ٦ لـ ١٢ ثانية، لأن الحكاية محتاجة وقت، مش زي إيقاع الريلز.</li>
+        <li><b>حركة واحدة في اللقطة، ومفيش غيرها:</b> زوم داخل من ١.٠٢ لـ ١.١٣، أو زوم خارج بالعكس، أو بان بزوم ثابت ١.١٠ في اتجاه واحد. الترتيب بالتناوب: داخل، خارج، بان.</li>
+        <li><b>اللون:</b> إشباع زايد ٦٪ وتباين زايد ٣٪ على كل اللقطات عشان الجو الذهبي يوحّد الصور.</li>
+        <li><b>الصوت:</b> مستوى الميكس النهائي ناقص ١٥ LUFS، والذروة ناقص ١.٥ dB، والكابشن يقعد نص ثانية زيادة بعد آخر كلمة قبل ما يتنقل.</li>
+        <li><b>ممنوع:</b> أكتر من حركة في اللقطة الواحدة، وأي قص أو تشويه للوش، وأي نص مكتوب جوه الصورة نفسها.</li>
+      </ul>
+    </div>
+
+    <div class="id-sub">برومبت الهوية — يتلزق مرة واحدة في «كتلة السياق الثابت»</div>
+    <pre id="p9">من دلوقتي كل شغلنا بيطلع بهوية بصرية واحدة. التزم بيها في كل خطوة ومتغيّرهاش من غير ما تسألني:
+
+الألوان:
+- خلفية الفيديو: #07080A، وسطح الكروت: #0D0F12
+- الذهبي الأساسي: #D8B25C، وذهبي الكابشن على الفيديو: #F2D48A، وذهبي العناوين: #F5E3B4
+- الحبر (النص الفاتح): #F2E8D5، وتوهج بنفسجي غامق في الخلفية: #4A3363
+
+الخطوط (خطين بس):
+- العناوين: Amiri Bold، ولو مش متاح يقع على Noto Naskh Arabic Bold.
+- النص والكابشن: Noto Naskh Arabic Bold، مقاس ٥٨ بكسل على كادر عرضه ١٩٢٠ وطوله ١٠٨٠، سطرين كحد أقصى، بعيد ١١٨ بكسل عن آخر الكادر، بظل أسود خفيف.
+
+إيقاع الحركة:
+- أول ٥ ثواني: ٣ لقطات من ١.٥ لـ ٢.٥ ثانية.
+- بعد كده: لقطات سردية من ٦ لـ ١٢ ثانية.
+- حركة واحدة في اللقطة: زوم داخل ١.٠٢ ← ١.١٣، أو زوم خارج بالعكس، أو بان بزوم ثابت ١.١٠ في اتجاه واحد. بالتناوب: داخل، خارج، بان.
+- إشباع زايد ٦٪ وتباين زايد ٣٪ على كل اللقطات.
+- الصوت: مستوى الميكس ناقص ١٥ LUFS، والذروة ناقص ١.٥ dB، والكابشن يقعد نص ثانية بعد آخر كلمة.
+- ممنوع أكتر من حركة في اللقطة، وممنوع قص أو تشويه للوش، وممنوع نص مكتوب جوه الصورة.
+
+راجع آخر الفيديو الأول: هل الألوان والخطوط والإيقاع مطابقين للهوية دي؟ ولو فيه خروج، اذكره بالتوقيت بالثانية.</pre>
+    <div class="id-tools"><button class="mfc-gold" data-idcopy="p9">انسخ برومبت الهوية</button></div>
+    <p class="id-note">اتنفذت على «حكاية نوح والهدهد»: الكابشن Noto Naskh Bold بالذهبي #F2D48A في آخر الكادر، والزوم بين ١.٠٢ و١.١٣ بالتناوب مع البان، والميكس −١٥ LUFS. ونفس الألوان والخطوط هي اللي في مكتبة الصور وفي صفحات النظام.</p>
+  </div>
+
+`;
+}
 function listView(){
   var q=norm(ui.q);
   var items=TPL.filter(function(t){
@@ -538,6 +649,7 @@ function listView(){
   });
   var h='<div class="mfc-search"><input id="q" placeholder="ابحث: مراجعة، تسويق، تلخيص، غلاف، فيديو، خطة…" value="'+esc(ui.q)+'"></div>';
   h+=tabsView();
+  if(ui.topic==='الكل' && !q) h+=identityBox();
   h+='<div class="mfc-section">'+(ui.topic==='الكل'?'كل الأوامر':esc(ui.topic))+' — '+an(items.length)+' أمر</div>';
   if(!items.length) return h+'<p class="mfc-empty">مفيش أمر بالكلمة دي. جرّب كلمة أقصر.</p>';
   h+='<div class="mfc-grid">'+items.map(cardHTML).join('')+'</div>';
@@ -683,6 +795,23 @@ window.addEventListener('hashchange',function(){ ui.msg=''; ui.copyOpen=false; r
 render();
 if(currentTpl()) window.scrollTo(0,0);
 
+</script>
+<script>
+(function(){
+  function toast(msg){ /* small inline confirmation */ }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest ? e.target.closest('[data-idcopy]') : null;
+    if(!b) return;
+    var el=document.getElementById(b.getAttribute('data-idcopy'));
+    if(!el) return;
+    var text=el.innerText, old=b.textContent;
+    function done(){ b.textContent='اتنسخ'; setTimeout(function(){ b.textContent=old; },1400); }
+    function fb(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ b.textContent='حدد النص بإيدك'; }
+      document.body.removeChild(ta); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+  });
+})();
 </script>
 </body>
 </html>

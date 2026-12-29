@@ -119,6 +119,11 @@ body { background: #07080a; }
 .ref-kv code { font-family: ui-monospace,Menlo,monospace; font-size: 11.5px; color: #e8dcc0; }
 .ref video { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 10px;
   background: #050607; display: block; }
+
+.vs-det { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: #0a0b0d; padding: 10px 14px; }
+.vs-det summary { cursor: pointer; font-size: 13px; color: var(--gold-l); font-weight: 700; }
+.vs-det summary::marker { color: var(--gold); }
+.vs-det pre { margin: 10px 0 0; font-size: 12px; line-height: 1.9; }
 </style>
 </head>
 <body>
@@ -335,6 +340,49 @@ no text, no letters, no watermark, no logo, no extra fingers, no deformed anatom
     <p class="vs-note">الأدوات المجانية اللي بنستخدمها: مولّدات الصور المجانية على حساب حمدي، ولو خلصت الحصة ننقل للي بعدها. ممنوع ندفع وحدات.</p>
   </div>
 
+
+  <div class="vs-step">
+    <div class="vs-step-top"><span class="vs-num">٣ب</span><h2>الوصف اللي بيتولد من نص الرواية (مش من وصف عام)</h2></div>
+    <p class="vs-why">الطريقة القديمة: بنكتب وصف الشخصية من دماغنا، فكل فيديو يطلع بشكل مختلف. الطريقة دي: الوصف بيتسحب من نص الرواية نفسه، كل صفة لها سطر بيقولها، واللي مش موجود في النص يتكتب [غير مذكور] وما يتخترعش.</p>
+    <pre id="p10">اشتغل كمساعد إخراج بصري. تحت نص الفصل [رقم] من رواية «[اسم الرواية]» بتأليف حمدي خالد.
+
+المطلوب: استخراج وصف الشخصيات من نص الرواية نفسه، مش من وصف عام. يعني كل صفة بترسمها لازم يكون لها سطر في النص. لو حاجة مش مذكورة، اكتب [غير مذكور] وما تخترعهاش، وسيب مكانها فاضي في الوصف النهائي.
+
+اعمل بالترتيب:
+
+١) لكل شخصية ظهرت في الفصل (وأي شخصية تانية بتتكلم أو بتتحرك):
+   - جدول: الشخصية | اللي النص بيقوله عنها بالحرف (اقتباس قصير بين علامتي تنصيص) | السن التقريبي | الجسم والملامح | الهدوم والحاجات اللي معاها | العلامات المميزة | المكان اللي ظهرت فيه.
+   - أي خلية مالهاش سند في النص تتكتب [غير مذكور].
+
+٢) بعد الجدول، اكتب لكل شخصية «الوصف الثابت» بالإنجليزي، من ٩٠ لـ ١٢٠ كلمة، جملة واحدة طويلة، بترتيب: السن، الجسم، الوش، الشعر، الهدوم، الحاجة اللي في إيده، علامة مميزة واحدة، وطريقة الوقوف. الوصف ده هيتلزق زي ما هو في أول كل برومبت صورة، فما يكونش فيه أي كلام إنشائي ولا أسماء عربية (اكتبها بين قوسين لو لازم).
+
+٣) وصف ثابت للمكان والستايل (سطرين إنجليزي): الحارة والدكان والإضاءة، بالألوان اللي النص بيقولها.
+
+٤) في الآخر، «بلوك جاهز للصق» فيه الأوصاف الثابتة كلها مع بعض بالشخصيات، ومن غير أي شرح.
+
+قاعدة أخيرة: ممنوع تخترع صفة. لو النص سايب حاجة، سيبها فاضية وقولي إنها ناقصة.
+
+نص الفصل:
+[الصق نص الفصل هنا]</pre>
+    <div class="vs-tools"><button class="vs-btn primary" data-copy="p10">انسخ البرومبت</button></div>
+    <p class="vs-note">اتنفذ على «حكاية نوح والهدهد» بنص الفصل الأول الحقيقي (١١ ألف حرف). طلع ٤ شخصيات بجدول اقتباسات، و٣ أوصاف ثابتة إنجليزي، ووصف للمكان. تحت النتيجة زي ما طلعت بالحرف.</p>
+    <details class="vs-det">
+      <summary>النتيجة الحقيقية من الفصل الأول: نوح، الهدهد، لُجين + المكان</summary>
+      <pre id="p11">Noah (نوح):
+A seventy-year-old male watchmaker (Noah) with a lean and weathered body, featuring a face etched with lines of focus and eyes framed by thick glasses, having thin grey hair, wearing traditional modest clothes protected by a worn-out old work apron, holding a small magnifying lens in his remarkably steady fingers that show no tremors despite his age, with a small copper key hanging from a chain around his neck as a permanent distinguishing mark, standing with a calm and deliberate posture amidst his clocks, reflecting a lifetime of patience and mechanical precision.
+
+The Hoopoe (الهدهد):
+A mystical avian messenger (Hoopoe) with a small and dignified bird body, featuring eyes that glow intensely like two polished amber beads and a prominent crown of intricately patterned feathers atop its head, having smooth feathers that are interrupted by a wounded wing showing a clean blade-like cut, later wrapped in a small white fabric bandage, holding a mysterious and knowing gaze, standing with a heavy and tired yet noble posture on the edge of a wooden workbench, exuding an aura of ancient wisdom and urgency that sets it apart from any ordinary forest bird.
+
+Lujain (لُجين):
+A young female child (Lujain) with a small and delicate frame, featuring a youthful face dominated by very large and expressive eyes that widen in constant wonder, with soft dark hair, wearing simple everyday neighborhood clothing while carefully carrying a large covered metal plate in her small hands, having no other marks except for her tiny fingers, standing in a frozen and curious posture at the doorway, looking at the world with the serious and intuitive intensity of a child who can perceive hidden secrets that adults usually overlook.
+
+Setting &amp; Style:
+An ancient alley smelling of bread and mint, leading to a small watch shop with 270 silent clocks, illuminated by warm desk lamps and golden amber light. Cinematic realism, high contrast between mechanical brass textures and the soft feathers of a mystical bird, misty autumn atmosphere.</pre>
+      <p style="font-size:12px;color:#a2988a;margin:10px 0 0">الاقتباسات اللي استند عليها في الجدول: «أنا نوح بن سليمان، ابن سبعين عامًا، أصلح الساعات» · «طائرًا بتاجٍ من الريش المنقوش.. وعيناه تلمعان كحبّتَي عنبرٍ» · «جناحه مجروحٌ» · «مفتاحًا نحاسيًّا صغيرًا يتدلّى في عنقه».</p>
+    </details>
+  </div>
+
   <div class="vs-step">
     <div class="vs-step-top"><span class="vs-num">٤</span><h2>تحريك الصور بحركة هادية بدون تشويه</h2></div>
     <p class="vs-why">أي حركة زيادة بتكسر الوش. الحركة الواحدة الهادية هي اللي بتخلي الصورة تبان حية.</p>
@@ -409,6 +457,21 @@ no text, no letters, no watermark, no logo, no extra fingers, no deformed anatom
 واختم بأهم ٥ تعديلات مرتبة بالأولوية، بالتوقيت بالثانية والتعديل التنفيذي الدقيق لكل واحد.</pre>
     <div class="vs-tools"><button class="vs-btn primary" data-copy="p7">انسخ البرومبت</button></div>
     <p class="vs-note">عندنا: بعد المراجعة، الفيديو بيتبعت لحمدي يراجعه بنفسه قبل أي نشر.</p>
+  </div>
+
+
+  <div class="vs-box">
+    <h3>الخطوة ٧ منفّذة على فيديو حقيقي (مش مثال نظري)</h3>
+    <p>فيديو «حكاية نوح والهدهد» (١٠٦ ثانية) اترفع على Gemini واتعمله مراجعة بالبرومبت اللي فوق بالظبط، من غير أي فلوس: مفتاح Google AI Studio المجاني. اللي طلع:</p>
+    <ul>
+      <li><b>الكابشن أخطر حاجة:</b> الخط صغير ومكانه في آخر الكادر. في الريلز والتيك توك هيتغطى بأزرار التفاعل. الحل: ارفعه ١٥٠ بكسل وكبّر الخط ٢٠٪. وده بيتعارض مع قاعدة «النص في الأسفل»، فالأسلم نرفعه شوية لفوق من الحرف الأخير للكادر.</li>
+      <li><b>أول ٤ ثواني غلاف ثابت:</b> البداية دي بتخلي المشاهد يفكر إنه فيديو صورة وصوت ويقلب. الحل: ابدأ بمشهد الحارة، وحط الغلاف في الثانية ٠:١٠ كفاصل سريع.</li>
+      <li><b>لقطة نوح من ٠:١٤ لـ ٠:٢٨ ساكنة ١٤ ثانية:</b> لازمها زوم بطيء. أي صورة ثابتة أكتر من ٣ ثواني محتاجة حركة.</li>
+      <li><b>مشهد «عدم» عند ١:٠٤ مظلم:</b> ضيف لمعة خفيفة على المعطف تدي عمق.</li>
+      <li><b>شاشة النهاية ١:٣٧ ناشفة:</b> حط الغلاف في الخلفية بشفافية أقل.</li>
+    </ul>
+    <p>الصوت طلع كويس: الراوي مفهوم، والمزيكا مش مغطية على الكلام، ومفيش تقطيع مزعج. والتزامن بين الكلام وظهور الصور اتقيّم ممتاز.</p>
+    <p><a href="./demos/noah-review-gemini.txt">المراجعة كاملة بالنص (كما رجعت من Gemini)</a></p>
   </div>
 
   <div class="vs-box">

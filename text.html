@@ -753,8 +753,17 @@ function doShare(t){
   copyText(text, 'المشاركة مش مدعومة في المتصفح ده، فنسخت الأمر ولينكه — الصقه في واتساب أو تليجرام.', 'مش قادر أشارك ولا أنسخ هنا.');
 }
 document.addEventListener('click',function(e){
-  var el=e.target.closest('[data-open],[data-back],[data-topic],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-share],[data-link],[data-copycard]');
+  /* الخانات جوه كارت «خصّص» مالهاش علاقة بفتح الأمر — نلحقها قبل أي حاجة */
+  if(e.target.closest && e.target.closest('.mfc-cust') && !e.target.closest('[data-custcopy],[data-custx]')) return;
+  var el=e.target.closest('[data-cust],[data-custcopy],[data-custx],[data-open],[data-back],[data-topic],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-share],[data-link],[data-copycard]');
   if(!el) return;
+  if(el.hasAttribute('data-cust')){ ui.cust=el.getAttribute('data-cust'); ui.msg=''; render(); return; }
+  if(el.hasAttribute('data-custx')){ ui.cust=null; ui.msg=''; render(); return; }
+  if(el.hasAttribute('data-custcopy')){
+    var tcc=tplById(el.getAttribute('data-custcopy'));
+    if(tcc) copyText(compose(tcc, valsFor(tcc)), 'اتنسخ الأمر بالخانات اللي كتبتها ('+tcc.title+').', 'مش قادر أنسخ هنا — افتح الأمر وانسخه من اللوحة.');
+    return;
+  }
   if(el.hasAttribute('data-open')){
     var id=el.getAttribute('data-open');
     if(location.hash==='#prompt-'+id){ ui.msg=''; ui.copyOpen=false; render(); } else { location.hash='prompt-'+id; }
@@ -766,13 +775,6 @@ document.addEventListener('click',function(e){
   if(el.hasAttribute('data-link')){
     var tl=tplById(el.getAttribute('data-link'));
     copyText(promptLink(tl), 'اتنسخ لينك الأمر — بيفتح على الأمر نفسه.', 'مش قادر أنسخ اللينك هنا.');
-    return;
-  }
-  if(el.hasAttribute('data-cust')){ ui.cust=el.getAttribute('data-cust'); ui.msg=''; render(); return; }
-  if(el.hasAttribute('data-custx')){ ui.cust=null; ui.msg=''; render(); return; }
-  if(el.hasAttribute('data-custcopy')){
-    var tcc=tplById(el.getAttribute('data-custcopy'));
-    if(tcc) copyText(compose(tcc, valsFor(tcc)), 'اتنسخ الأمر بالخانات اللي كتبتها ('+tcc.title+').', 'مش قادر أنسخ هنا — افتح الأمر وانسخه من اللوحة.');
     return;
   }
   if(el.hasAttribute('data-copycard')){

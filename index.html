@@ -274,6 +274,9 @@ body { background: #07080a; }
 .mfc-minecard span { display: block; color: #a2988a; font-size: 11px; }
 .mfc-minedate { color: #8d8577 !important; font-size: 10.5px !important; margin-top: 2px; }
 
+
+.mfc-quickcopy{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(216,178,92,.12);border:1px solid rgba(216,178,92,.55);color:#e6c574;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;min-height:34px}
+.mfc-quickcopy:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -1443,7 +1446,8 @@ function libView(){
       +'<h3>'+esc(t.name)+'</h3><span class="mfc-from">من مكتبة حمدي خالد</span><p>'+esc(t.desc)+'</p>'
       +'<div class="mfc-card-meta"><span>'+t.fields.length+' خانات</span><span>'+esc(t.level)+'</span><span>'+esc(t.badge)+'</span></div>'
       +'<span class="mfc-open-line">افتح القالب ←</span></button>'
-      +'<button class="mfc-fav'+(on?' is-on':'')+'" data-fav="'+t.id+'" aria-label="مفضلة">'+(on?'♥':'♡')+'</button></article>';
+      +'<button class="mfc-fav'+(on?' is-on':'')+'" data-fav="'+t.id+'" aria-label="مفضلة">'+(on?'♥':'♡')+'</button>'
+      +'<button class="mfc-quickcopy" data-copycard="'+t.id+'">انسخ القالب</button></article>';
   }
   var mine=list.filter(function(t){return t.group==='mine';});
   var lib=list.filter(function(t){return t.group==='lib';});
@@ -1595,9 +1599,31 @@ function n7Filter(q){
   for(var i=0;i<items.length;i++){ var it=items[i]; var s=it.getAttribute('data-s')||''; var ok=!t||s.indexOf(t)>=0; it.style.display=ok?'':'none'; if(ok) shown++; }
   var c=document.getElementById('n7count'); if(c) c.textContent = t ? (shown+' رواية من '+items.length) : '';
 }
+/* نسخ سريع من الكارت: نفس النص اللي بيتنسخ من صفحة القالب */
+function quickCopy(text, okMsg){
+  var done=false;
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e0){}
+    done=document.execCommand('copy');
+    ta.remove();
+  }catch(e){ done=false; }
+  ui.msg = done ? okMsg : 'النسخ التلقائي مقفول في المتصفح ده — افتح القالب وانسخه من اللوحة.';
+  render();
+}
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt],[data-pick]');
+  var t=e.target.closest('[data-copycard],[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt],[data-pick]');
   if(!t) return;
+  if(t.hasAttribute('data-copycard')){
+    var qid=t.getAttribute('data-copycard');
+    var qt=TEMPLATES.filter(function(x){return x.id===qid;})[0];
+    if(qt){ quickCopy(compose(qt, state.vals[qt.id]||defaultsFor(qt), ui.lang), 'اتنسخ القالب كامل ('+qt.name+').'); }
+    return;
+  }
   if(t.hasAttribute('data-open')){ var id=t.getAttribute('data-open'); if(!state.vals[id]) state.vals[id]=defaultsFor(TEMPLATES.filter(function(x){return x.id===id;})[0]); save(); location.hash='#/t/'+id; render(); return; }
   if(t.hasAttribute('data-fav')){ var fid=t.getAttribute('data-fav'); var i=state.favs.indexOf(fid); if(i<0) state.favs.push(fid); else state.favs.splice(i,1); save(); render(); return; }
   if(t.hasAttribute('data-filter')){ ui.filter=t.getAttribute('data-filter'); render(); return; }
@@ -2062,7 +2088,8 @@ if ('serviceWorker' in navigator) {
       +'<h3>'+esc(t.name)+'</h3><span class="mfc-from">من مكتبة حمدي خالد</span><p>'+esc(t.desc)+'</p>'
       +'<div class="mfc-card-meta"><span>'+t.fields.length+' خانات</span><span>'+esc(t.level)+'</span><span>'+esc(t.badge)+'</span></div>'
       +'<span class="mfc-open-line">افتح القالب ←</span></button>'
-      +'<button class="mfc-fav'+(on?' is-on':'')+'" data-fav="'+t.id+'" aria-label="مفضلة">'+(on?'♥':'♡')+'</button></article>';
+      +'<button class="mfc-fav'+(on?' is-on':'')+'" data-fav="'+t.id+'" aria-label="مفضلة">'+(on?'♥':'♡')+'</button>'
+      +'<button class="mfc-quickcopy" data-copycard="'+t.id+'">انسخ القالب</button></article>';
   }
 
   function shapePageView(id){

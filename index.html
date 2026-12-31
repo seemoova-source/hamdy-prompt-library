@@ -275,8 +275,10 @@ body { background: #07080a; }
 .mfc-minedate { color: #8d8577 !important; font-size: 10.5px !important; margin-top: 2px; }
 
 
-.mfc-quickcopy{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(216,178,92,.12);border:1px solid rgba(216,178,92,.55);color:#e6c574;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;min-height:34px}
+.mfc-quickcopy{position:absolute;left:10px;right:auto;bottom:10px;background:rgba(216,178,92,.12);border:1px solid rgba(216,178,92,.55);color:#e6c574;border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;min-height:34px}
 .mfc-quickcopy:active{transform:scale(.97)}
+.mfc-qc-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,12px);background:#14100a;color:#f2d48a;border:1px solid rgba(216,178,92,.6);border-radius:12px;padding:10px 16px;font:inherit;font-size:13px;z-index:99;opacity:0;transition:opacity .18s ease, transform .18s ease;pointer-events:none;max-width:90vw;text-align:center}
+.mfc-qc-toast.is-on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -1612,8 +1614,16 @@ function quickCopy(text, okMsg){
     done=document.execCommand('copy');
     ta.remove();
   }catch(e){ done=false; }
-  ui.msg = done ? okMsg : 'النسخ التلقائي مقفول في المتصفح ده — افتح القالب وانسخه من اللوحة.';
+  var msg = done ? okMsg : 'النسخ التلقائي مقفول في المتصفح ده — افتح القالب وانسخه من اللوحة.';
+  ui.msg = msg;
   render();
+  /* لو الصفحة مفيهاش شريط رسالة، بنطلع رسالة صغيرة بتختفي لوحدها */
+  if(!document.querySelector('.mfc-msg')){
+    var t=document.getElementById('mfc-qc-toast');
+    if(!t){ t=document.createElement('div'); t.id='mfc-qc-toast'; t.className='mfc-qc-toast'; document.body.appendChild(t); }
+    t.textContent=msg; t.classList.add('is-on');
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('is-on'); }, 2600);
+  }
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-copycard],[data-open],[data-fav],[data-filter],[data-back],[data-copy],[data-copyclose],[data-dl],[data-reset],[data-clear],[data-lang],[data-opt],[data-pick]');
